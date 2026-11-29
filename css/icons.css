@@ -1,0 +1,7 @@
+/* 바탕화면 아이콘 (components/DesktopIcons.qml, 보통 크기): 칸 103 × 93, 사이 18, 그림 50, 이름 15 / 650 */
+#icons { position: absolute; left: 22px; top: 91px; z-index: 12; }
+.cell { position: absolute; width: 103px; height: 93px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; }
+.cell .art { width: 50px; height: 50px; position: relative; }
+.cell .art img { position: absolute; width: 75px; height: 75px; left: -12.5px; top: -12.5px; }
+.cell .glyph { width: 44px; height: 44px; }
+.cell .label { width: 97px; text-align: center; font-size: 15px; font-weight: 650; letter-spacing: -0.15px; color: var(--ink); line-height: 23px; }

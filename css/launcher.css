@@ -1,0 +1,80 @@
+/* 시작메뉴 (Main.qml launcher): 상단바 아래(62), 폭 652, 높이 425, 바탕 #fafcff, 모서리 22 · 왼쪽은 각짐.
+   열기: 투명도 180 ms · 왼쪽 18 px에서 250 ms (열기 곡선), 닫기: 투명도 120 ms · 18 px 180 ms (닫기 곡선). */
+#launcher { position: fixed; left: 0; top: 62px; z-index: 160; opacity: 0; transform: translateX(-18px);
+  transition: opacity 120ms cubic-bezier(.4,0,1,1), transform 180ms cubic-bezier(.4,0,1,1); }
+#launcher.open { opacity: 1; transform: none; transition: opacity 180ms cubic-bezier(0,0,.2,1), transform 250ms cubic-bezier(0,0,.2,1); }
+#launcher > svg.l-shape { position: absolute; inset: 0; width: 100%; height: 100%; fill: #fafcff; pointer-events: none; }
+#launcher > :not(svg) { position: absolute; }
+#brand { transition: opacity 120ms ease; cursor: pointer; }
+#brand.away { opacity: 0; }
+
+/* 위 줄: 글자(누르면 닫힘) · 전원 · 미리보기 */
+.l-brand { left: 14px; top: 12px; width: 110px; height: 44px; display: flex; align-items: center; cursor: pointer; }
+.l-brand .shift { display: flex; gap: 2px; margin-left: 8px; font-family: "Space Grotesk", sans-serif; font-size: 22px;
+  transition: transform 180ms cubic-bezier(.4,0,1,1); }
+#launcher.open .l-brand .shift { transition: transform 250ms cubic-bezier(0,0,.2,1); }
+.l-brand .t { font-weight: 600; letter-spacing: -0.6px; color: var(--ink); }
+.l-brand .o { font-weight: 480; color: var(--subtle); }
+.l-power { left: 307px; top: 13px; width: 39px; height: 39px; display: grid; place-items: center; cursor: pointer; }
+.l-power img { width: 19px; height: 19px; transition: transform 340ms cubic-bezier(.22,1,.36,1); }
+#launcher.power .l-power img { transform: rotate(-24deg) scale(1.07); }
+.l-mode { left: 373px; top: 12px; height: 44px; display: flex; align-items: center; font-family: "Space Grotesk", "IBM Plex Sans KR", sans-serif;
+  font-size: 13px; font-weight: 600; color: var(--ink); }
+
+/* 검색 */
+.l-search { left: 14px; top: 65px; width: 336px; height: 38px; }
+.l-search img { position: absolute; left: 13px; top: 10.5px; width: 17px; height: 17px; }
+.l-search input { position: absolute; left: 38px; top: 0; width: calc(100% - 48px); height: 100%; border: 0; outline: 0; background: none; padding: 0;
+  font: inherit; font-size: 13px; color: var(--ink); }
+.l-search input::placeholder { color: var(--muted); }
+
+/* 즐겨찾기 · 설치된 앱 */
+.l-list { left: 14px; top: 105px; width: 336px; bottom: 14px; overflow-y: auto; overflow-x: hidden; scrollbar-width: none; }
+.l-head { height: 30px; padding-left: 8px; display: flex; align-items: center; font-size: 12px; font-weight: 700; color: var(--subtle); }
+.l-favs { display: flex; gap: 6px; padding: 0 0 4px 4px; height: 38px; }
+.l-fav { width: 38px; height: 38px; flex: none; display: grid; place-items: center; cursor: default; }
+.l-fav:hover > svg.shape path { fill: rgba(255,255,255,.8); }
+.l-fav.sel > svg.shape path { stroke: rgba(143,170,216,.62); stroke-width: 1px; }
+/* 즐겨찾기 이름표 (NameTag): 아이콘 아래 6, 높이 30, 모서리 10, 0.35초 뒤 나타남 */
+.l-favs { position: relative; z-index: 2; }
+.l-fav { position: relative; }
+.l-fav > .l-tag { position: absolute; left: 50%; top: 44px; height: 30px; padding: 0 12px; display: grid; place-items: center; white-space: nowrap;
+  transform: translateX(-50%); opacity: 0; pointer-events: none; transition: opacity 70ms linear; z-index: 3; }
+.l-fav:hover > .l-tag { opacity: 1; transition: opacity 90ms linear 350ms; }
+.l-tag span { font-size: 12px; font-weight: 600; color: var(--ink); }
+.l-num { font-family: "Space Grotesk", sans-serif; font-size: 16px; font-weight: 600; color: var(--subtle); }
+.l-row { width: 333px; height: 43px; display: flex; align-items: center; cursor: default; }
+.l-row:hover > svg.shape path { fill: rgba(255,255,255,.46); stroke: rgba(255,255,255,.78); stroke-width: 1px; }
+.l-row.sel > svg.shape path { fill: rgba(233,236,249,.82); stroke: rgba(143,170,216,.62); stroke-width: 1px; }
+.l-ico { margin-left: 9px; width: 29px; height: 29px; flex: none; display: grid; place-items: center; }
+.l-ico img { width: 18px; height: 18px; }
+.l-name { margin-left: 8px; flex: 1; min-width: 0; font-size: 12px; font-weight: 550; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.l-go { width: 14px; height: 14px; margin-right: 12px; opacity: .7; }
+.l-none { padding: 14px 0 0 4px; font-size: 12px; color: var(--muted); }
+
+/* 미리보기 · 전원 옵션 (안쪽 여백 12, 바뀔 때 서로 겹쳐 사라지고 나타남) */
+.l-preview-frame { left: 363px; top: 65px; width: 274px; bottom: 14px; overflow: hidden; }
+.l-pane { position: absolute; inset: 12px; transition: opacity 260ms ease-in-out, transform 340ms cubic-bezier(.22,1,.36,1); }
+.l-preview { opacity: 1; }
+.l-powers { opacity: 0; transform: translateX(13px) scale(.985); pointer-events: none; }
+#launcher.power .l-preview { opacity: 0; transform: translateX(-12px) scale(.985); pointer-events: none; }
+#launcher.power .l-powers { opacity: 1; transform: none; pointer-events: auto; }
+.l-hero { position: absolute; left: 0; right: 0; top: -2px; height: 52px; border-radius: 14px; border: 1px solid rgba(255,255,255,.48); box-sizing: border-box;
+  background: linear-gradient(90deg, rgba(226,234,251,.93), rgba(252,251,255,.77)); display: grid; place-items: center; }
+.l-big { width: 40px; height: 40px; display: grid; place-items: center; }
+.l-big img { width: 20px; height: 20px; }
+.l-title { position: absolute; left: 0; right: 0; top: 52px; height: 78px; overflow: hidden; white-space: nowrap;
+  font-family: "Space Grotesk", "IBM Plex Sans KR", sans-serif; font-size: 35px; font-weight: 500; letter-spacing: -1.2px; color: var(--ink); line-height: 1.25; }
+.l-recent { position: absolute; top: 146px; font-size: 12px; font-weight: 800; color: var(--subtle); }
+.l-empty { position: absolute; top: 172px; left: 0; right: 0; font-size: 12px; color: var(--muted); }
+.l-open { position: absolute; left: 0; right: 0; bottom: -2px; height: 33px; display: flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer;
+  color: #fff; font-size: 12px; font-weight: 750; }
+.l-open img { width: 13px; height: 13px; }
+.l-open:hover > svg.shape path { fill: #3750cc; }
+.l-powers { display: flex; flex-direction: column; gap: 8px; }
+.l-phead { font-size: 12px; font-weight: 700; color: var(--muted); }
+.l-prow { height: 48px; flex: none; display: grid; place-items: center; cursor: default; }
+.l-prow:hover > svg.shape path { fill: #f3f6fd; }
+.l-prow > span { display: flex; align-items: center; gap: 10px; }
+.l-prow img { width: 20px; height: 20px; }
+.l-prow b { font-size: 13px; font-weight: 600; color: var(--ink); }

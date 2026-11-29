@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TintOS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@300..700&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<!-- 단위: 공통 · 상단바 · 바탕화면 아이콘 · 위젯. 단위 하나만 보려면 units/ 안의 페이지 -->
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/topbar.css">
+<link rel="stylesheet" href="css/icons.css">
+<link rel="stylesheet" href="css/widgets.css">
+<link rel="stylesheet" href="css/control.css">
+<link rel="stylesheet" href="css/window.css">
+<link rel="stylesheet" href="css/launcher.css">
+</head>
+<body>
+<div id="wall"></div>
+<div id="build" data-ko="TintOS 1.3 Alpha · 빌드 284" data-en="TintOS 1.3 Alpha · Build 284"></div>
+
+<script src="js/lang.js"></script>
+<script src="js/quick.js"></script>
+<script src="js/topbar.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/widgets.js"></script>
+<script src="js/control.js"></script>
+<script src="js/launcher.js"></script>
+<script src="js/window.js"></script>
+<script src="js/app-design.js"></script>
+<script src="js/app-squircle.js"></script>
+<script src="js/app-color.js"></script>
+<script src="js/app-theme.js"></script>
+<!-- 스퀴클은 단위들이 칸을 넣은 뒤에 그림: 마지막에 -->
+<script src="js/squircle.js"></script>
+<script>document.addEventListener("DOMContentLoaded", function () { Lang.apply(document.getElementById("build")); });</script>
+</body>
+</html>

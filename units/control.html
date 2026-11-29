@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TintOS · Tint Control</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
+<!-- Tint Control 단위: 상단바 위에서 열린 채로 (#open 없이 열면 닫힌 채, 가운데 손잡이를 누르면 내려옴) -->
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/topbar.css">
+<link rel="stylesheet" href="../css/control.css">
+</head>
+<body>
+<div id="wall"></div>
+<script src="../js/lang.js"></script>
+<script src="../js/quick.js"></script>
+<script src="../js/topbar.js"></script>
+<script src="../js/control.js"></script>
+<script src="../js/squircle.js"></script>
+<script>addEventListener("load", function () { if (location.hash === "#open") document.getElementById("hotspot").click(); });</script>
+</body>
+</html>

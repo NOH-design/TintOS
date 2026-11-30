@@ -45,7 +45,7 @@
 .h-panel > :where(nav, .h-body) { position: relative; z-index: 1; }
 
 /* 탭: 글자만, 고른 탭은 아래 밑줄 (스케치) */
-.h-tabs { display: flex; gap: 28px; padding: 22px 32px 0; border-bottom: 1px solid rgba(123,137,170,.18); }
+.h-tabs { display: flex; gap: 28px; padding: 22px 32px 0; }
 .h-tabs button { position: relative; border: 0; background: none; cursor: pointer; padding: 0 0 12px; font-family: inherit;
   font-size: 16px; font-weight: 650; color: var(--muted); transition: color 180ms ease; }
 .h-tabs button::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; border-radius: 1px; background: var(--accent);
@@ -123,3 +123,6 @@
 @media (min-width: 901px) { #home { scroll-snap-type: y mandatory; } }
 @media (max-width: 900px) { #home { scroll-snap-type: y proximity; } }
 #home > section { scroll-snap-align: start; }
+
+/* 하얀 판 위: 문서 칸은 경계 없음(바탕 · 테두리 · 탭 밑 줄 없이). '웹에서 써 보기' 칸만 경계를 남김 — 바탕 없이 아주 얇은 선(0.5 px, 스퀴클 28) */
+.h-try, .h-panel { background: none; border: 0; }

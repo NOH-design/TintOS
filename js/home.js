@@ -83,14 +83,14 @@
     // #2
     '<section class="h-main">' +
       '<div class="h-cols">' +
-        '<div class="h-try sq" data-r="28" data-fill="#F9FBFF" data-stroke="#DCE3EF">' +
+        '<div class="h-try sq" data-r="28" data-fill="transparent" data-stroke="#C9D3E4" data-bw="0.5">' +
           '<div class="h-try-in"><div class="h-try-head"><div class="h-try-title" data-ko="웹에서 써 보기" data-en="Try it in your browser"></div>' +
           '<div class="h-try-sub" data-ko="바탕화면 · 시작메뉴 · 앱 11개" data-en="Desktop · Start menu · 11 apps"></div></div>' +
           '<button type="button" class="g-start h-start sq" data-r="14" data-fill="#AEB9F5" data-stroke="rgba(60,86,221,.22)"><span data-ko="시작" data-en="Start"></span></button></div></div>' +
         '<div class="h-side">' +
           '<div class="h-lang sq" data-r="10" data-fill="#F9FBFF" data-stroke="#DCE3EF" role="radiogroup" aria-label="Language">' +
             '<button type="button" data-lang="ko">한</button><button type="button" data-lang="en">A</button></div>' +
-          '<div class="h-panel sq" data-r="28" data-fill="#F9FBFF" data-stroke="#DCE3EF">' +
+          '<div class="h-panel">' +
             '<nav class="h-tabs">' + [["docs", "문서", "Documents"], ["downloads", "다운로드", "Downloads"], ["shots", "화면", "Screens"], ["info", "정보", "About"]].map(function (t) {
               return '<button type="button" data-tab="' + t[0] + '" data-ko="' + t[1] + '" data-en="' + t[2] + '"></button>'; }).join("") + "</nav>" +
             '<div class="h-body"></div></div></div></div></section>';

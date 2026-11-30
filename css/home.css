@@ -127,7 +127,8 @@
 #home { scrollbar-width: thin; scrollbar-color: rgba(123,137,170,.45) transparent; }
 .h-doc, .h-shot, .h-grid { scrollbar-width: thin; scrollbar-color: rgba(123,137,170,.45) transparent; }
 /* #1 → #2: 스크롤하면 기본 화면이 한 번에 맞춰 들어옴 (넓은 화면), 좁은 화면은 가까우면 맞춤 */
-@media (min-width: 901px) { #home { scroll-snap-type: y mandatory; } }
+/* 넓은 화면은 넘어가는 움직임을 js/home.js가 직접(TintOS 모션 값) — 브라우저 스냅은 끔 */
+@media (min-width: 901px) { #home { scroll-snap-type: none; scroll-behavior: auto; } }
 @media (max-width: 900px) { #home { scroll-snap-type: y proximity; } }
 #home > section { scroll-snap-align: start; }
 

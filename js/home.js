@@ -153,16 +153,100 @@
     down.style.opacity = Math.max(0, 1 - p * 4).toFixed(3);
     down.style.pointerEvents = p > .2 ? "none" : "";
   }
-  function onScroll() { if (!raf) raf = requestAnimationFrame(place); }
+  function onScroll() { if (!raf) raf = requestAnimationFrame(place); if (!anim) settleLater(); }
+
+  // ── #1 ↔ #2 넘어가는 움직임 (넓은 화면): 브라우저 기본 스냅 대신 TintOS 모션 값으로 ──
+  // 아래로(하얀 판이 올라옴): 열기 곡선 cubic-bezier(0, 0, .2, 1) 340 ms
+  // 위로(하얀 판이 내려감): 기본 곡선 cubic-bezier(.2, 0, 0, 1) 340 ms
+  // 휠 · 키 · 터치 · ↓ 단추 한 번에 끝까지 넘어감. 스크롤 막대를 끌다 놓으면 가까운 쪽으로 맞춰 들어감.
+  // 판 안에서 스크롤되는 곳(문서 · 목록 등)은 그 안이 먼저. "움직임 줄이기"면 움직임 없이 바로.
+  var anim = 0, lockUntil = 0, settleT = 0;
+  function wide() { return innerWidth > 900; }
+  function endY() { return home.clientHeight * 5 / 6; }
+  function bezier(x1, y1, x2, y2) {
+    return function (x) {
+      var t = x, i, a, b;
+      for (i = 0; i < 8; i++) {   // x(t) = x 를 뉴턴법으로
+        a = 3 * x1 * (1 - t) * (1 - t) * t + 3 * x2 * (1 - t) * t * t + t * t * t - x;
+        b = 3 * x1 * (1 - t) * (1 - 3 * t) + 3 * x2 * t * (2 - 3 * t) + 3 * t * t;
+        if (Math.abs(a) < 1e-5 || !b) break;
+        t = Math.min(1, Math.max(0, t - a / b));
+      }
+      return 3 * y1 * (1 - t) * (1 - t) * t + 3 * y2 * (1 - t) * t * t + t * t * t;
+    };
+  }
+  var ENTER = bezier(0, 0, .2, 1), STANDARD = bezier(.2, 0, 0, 1);
+  var still = matchMedia("(prefers-reduced-motion: reduce)");
+  function go(toEnd) {
+    var from = home.scrollTop, to = toEnd ? endY() : 0;
+    cancelAnimationFrame(anim); anim = 0;
+    if (Math.abs(to - from) < 1) return;
+    if (still.matches) { home.scrollTop = to; return; }
+    var ease = toEnd ? ENTER : STANDARD, start = performance.now(), dur = 340;
+    lockUntil = start + dur + 250;
+    (function step(now) {
+      var k = Math.min(1, (now - start) / dur);
+      home.scrollTop = from + (to - from) * ease(k);
+      anim = k < 1 ? requestAnimationFrame(step) : 0;
+    })(start);
+  }
+  // 스크롤 막대를 끌다 멈추면(150 ms 조용하면) 가까운 쪽으로
+  function settleLater() {
+    clearTimeout(settleT);
+    if (!wide()) return;
+    settleT = setTimeout(function () {
+      var y = home.scrollTop, e = endY();
+      if (y > 1 && y < e - 1) go(y > e / 2);
+    }, 150);
+  }
+  // 그 방향으로 더 스크롤할 수 있는 안쪽 칸이 있으면 그 칸이 먼저
+  function innerScrolls(target, dy) {
+    for (var el = target; el && el !== home; el = el.parentElement) {
+      var st = getComputedStyle(el), can = /(auto|scroll)/.test(st.overflowY) && el.scrollHeight > el.clientHeight + 1;
+      if (can && (dy > 0 ? el.scrollTop + el.clientHeight < el.scrollHeight - 1 : el.scrollTop > 0)) return true;
+    }
+    return false;
+  }
+  function onWheel(e) {
+    if (!wide() || e.ctrlKey) return;
+    var y = home.scrollTop, e2 = endY(), dy = e.deltaY;
+    if (Math.abs(dy) < 2) return;
+    var atEnd = y >= e2 - 1;
+    if (atEnd && (dy > 0 || innerScrolls(e.target, dy))) return;   // 판에 들어온 뒤: 판 안 스크롤
+    e.preventDefault();
+    if (performance.now() < lockUntil) return;
+    go(dy > 0);
+  }
+  function onKey(e) {
+    if (!wide() || (e.target.closest && e.target.closest("input, textarea")) || home.classList.contains("gone")) return;
+    var down = e.key === "ArrowDown" || e.key === "PageDown" || (e.key === " " && !e.shiftKey);
+    var up = e.key === "ArrowUp" || e.key === "PageUp" || (e.key === " " && e.shiftKey);
+    if (!down && !up) return;
+    var atEnd = home.scrollTop >= endY() - 1;
+    if ((down && atEnd) || (up && home.scrollTop <= 1)) return;
+    if (up && atEnd && e.key === "ArrowUp" && innerScrolls(document.activeElement, -1)) return;
+    e.preventDefault(); go(down);
+  }
+  var touchY = null;
 
   document.addEventListener("DOMContentLoaded", function () {
     document.body.appendChild(home);
     paint();
     fly = home.querySelector(".h-fly"); down = home.querySelector(".h-down");
     home.addEventListener("scroll", onScroll, { passive: true });
+    home.addEventListener("wheel", onWheel, { passive: false });
+    addEventListener("keydown", onKey);
+    home.addEventListener("touchstart", function (e) { touchY = e.touches[0].clientY; }, { passive: true });
+    home.addEventListener("touchmove", function (e) {
+      if (!wide() || touchY === null) return;
+      var dy = touchY - e.touches[0].clientY, atEnd = home.scrollTop >= endY() - 1;
+      if (atEnd && (dy > 0 || innerScrolls(e.target, dy))) return;
+      e.preventDefault();
+      if (Math.abs(dy) > 30 && performance.now() >= lockUntil) { go(dy > 0); touchY = null; }
+    }, { passive: false });
     addEventListener("resize", onScroll);
     place();
-    down.addEventListener("click", function () { home.scrollTo({ top: home.clientHeight * 5 / 6, behavior: "smooth" }); });
+    down.addEventListener("click", function () { go(true); });
     home.querySelector(".h-start").addEventListener("click", startTry);
     home.querySelector(".h-tabs").addEventListener("click", function (e) {
       var t = e.target.closest("button[data-tab]");

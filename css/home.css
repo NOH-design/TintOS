@@ -22,7 +22,8 @@
 
 /* #2 — 아래에서 올라오는 하얀 판. 다 올라오면 위 6분의 1(너울 바탕과 TintOS)을 남기고 나머지를 채움 */
 .h-main { z-index: 2; background: #fff; box-shadow: 0 -12px 40px rgba(36,61,110,.07);
-  box-sizing: border-box; padding: 0 clamp(16px, 4vw, 64px) 40px; display: flex; flex-direction: column; scroll-margin-top: 16.667vh; }
+  box-sizing: border-box; padding: 0 clamp(16px, 4vw, 64px) 40px clamp(8px, 2vw, 32px); display: flex; flex-direction: column; scroll-margin-top: 16.667vh; }
+/* (NOH: "웹에서 써 보기"를 더 왼쪽으로 — 왼쪽 여백만 절반) */
 .h-cols { flex: 1; display: grid; grid-template-columns: minmax(280px, 5fr) minmax(0, 8fr); gap: 28px; padding-top: 36px; min-height: 0; }
 
 /* 왼쪽: 체험 (실제 체험판) — 글자와 시작 단추 */
@@ -155,3 +156,21 @@
 @media (min-width: 901px) {
   .h-grid { flex: 1; min-height: 0; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto auto; align-content: start; gap: 22px 14px; }
 }
+
+/* 글씨 잘 보이게 (NOH, 2026-11-30 — 1 크기 · 2 색): 작은 글씨 12.5 ~ 13 → 14, 목록 제목 15 → 16,
+   회색 #596B86(--muted) → 한 단계 진한 #52617A(--subtle, TintOS '두 번째 글자') */
+.h-txt b { font-size: 16px; }
+.h-txt small { font-size: 14px; color: var(--subtle); }
+.h-date { font-size: 14px; color: var(--subtle); }
+.h-tabs button { color: var(--subtle); }
+.h-try-sub { color: var(--subtle); }
+.h-info h3 { font-size: 16px; }
+.h-info li { font-size: 14px; color: var(--subtle); }
+.h-thumb span, .h-cap { font-size: 14px; color: var(--subtle); }
+.h-back, .h-pager { color: var(--subtle); }
+.h-lang button { color: var(--subtle); }
+
+/* 한 단계 더 진하게 (NOH): #52617A와 글자색 #27354D의 가운데 #3C4B63 */
+#home { --h-text2: #3C4B63; }
+.h-txt small, .h-date, .h-tabs button, .h-try-sub, .h-info li, .h-thumb span, .h-cap, .h-back, .h-pager, .h-lang button { color: var(--h-text2); }
+.h-tabs button.on, .h-lang button[aria-checked="true"] { color: var(--ink); }

@@ -1,0 +1,58 @@
+/* 갤러리 (apps/GalleryApp.qml), 클라우드 테마. 창 790 × 530.
+   위 줄 44 (아래 선 #1a7b89aa): 왼쪽 32에 "‹ 모아보기"(링크색 12), 오른쪽 32에 글 단추(높이 30 · 모서리 10 · 글리프 13 · 사이 6 · 글자 12).
+   날짜별 목록: 여백 16, 날짜 사이 12, 날짜 13 / 600 (왼쪽 16), 칸 사이 12.
+   칸 142 × 145 · 모서리 12 · #eef3fc · 선 #dce3ef, 안쪽 6: 그림 130 × 111 · 모서리 8 · #f3f6fd, 이름 12 가운데.
+   한 장 보기: 여백 12, 그림 아래 단추 줄(UiButton 높이 38) 사이 12. */
+.gz { position: relative; height: 100%; display: flex; flex-direction: column; background: #fff; font-size: 12px; color: var(--ink); }
+.gz-top { position: relative; flex: none; height: 44px; border-bottom: 1px solid rgba(123,137,170,.10); }
+.gz-back { position: absolute; left: 32px; top: 50%; transform: translateY(-50%); color: var(--accent); cursor: pointer; padding: 6px; margin: -6px; display: none; }
+.gz.single .gz-back { display: block; }
+.gz-keys { position: absolute; right: 32px; top: 7px; display: flex; gap: 2px; }
+.gz-key { height: 30px; padding: 0 10px; display: flex; align-items: center; color: var(--subtle); cursor: pointer; white-space: nowrap; }
+.gz-key .in { display: flex; align-items: center; gap: 6px; }
+.gz-key img { width: 13px; height: 13px; }
+.gz-key:not(.off):hover > svg.shape path { fill: #f2f4fb; }
+.gz-key.off { cursor: default; }
+.gz-key.off .in { opacity: .45; }
+
+.gz-area { position: relative; flex: 1; min-height: 0; }
+/* 날짜별 */
+.gz-days { position: absolute; inset: 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; scrollbar-width: thin; scrollbar-color: rgba(89,107,134,.35) transparent; }
+.gz.single .gz-days, .gz.empty .gz-days { display: none; }
+.gz-day { display: flex; flex-direction: column; gap: 10px; }
+.gz-day h4 { padding-left: 16px; font-size: 13px; font-weight: 600; }
+.gz-flow { display: flex; flex-wrap: wrap; gap: 12px; }
+.gz-tile { flex: none; width: 142px; height: 145px; padding: 6px; display: flex; flex-direction: column; gap: 6px; cursor: pointer; }
+.gz-pic { width: 130px; height: 111px; background: #f3f6fd; overflow: hidden; }
+.gz-pic img { width: 100%; height: 100%; object-fit: cover; }
+.gz-tile > span { text-align: center; white-space: nowrap; overflow: hidden; }
+/* 사진이 없을 때 · 열 수 없을 때 */
+.gz-none, .gz-bad { position: absolute; left: 50%; top: 50%; transform: translate(-50%, calc(-50% - 30px)); display: none; flex-direction: column; align-items: center; gap: 10px; text-align: center; white-space: nowrap; }
+.gz-bad { transform: translate(-50%, -50%); }
+.gz.empty .gz-none, .gz.bad .gz-bad { display: flex; }
+.gz-none img, .gz-bad img { width: 34px; height: 34px; }
+.gz-none b, .gz-bad b { font-size: 13px; font-weight: 700; }
+.gz-none span, .gz-bad span { color: var(--muted); }
+/* 한 장 */
+.gz-one { position: absolute; inset: 0; display: none; }
+.gz.single .gz-one { display: block; }
+.gz-big { position: absolute; left: 12px; right: 12px; top: 12px; bottom: 56px; }
+.gz-big > img { width: 100%; height: 100%; object-fit: contain; }
+.gz.bad .gz-big > img { visibility: hidden; }
+.gz-row { position: absolute; left: 0; right: 0; bottom: 10px; height: 38px; display: flex; justify-content: center; align-items: center; gap: 12px; }
+.gz-count { color: var(--muted); white-space: nowrap; }
+/* UiButton */
+.gz-ub { flex: none; height: 38px; display: grid; place-items: center; font-weight: 600; cursor: pointer; white-space: nowrap; transition: transform 120ms; }
+.gz-ub:hover > svg.shape path { fill: #f3f6fe; stroke: var(--accent); }
+.gz-ub:active { transform: scale(.96); color: var(--accent); }
+.gz-ub:active > svg.shape path { fill: rgba(60,86,221,.12); stroke: transparent; }
+
+/* 사진 추가 메뉴 (TintMenu, 폭 160) */
+.gz-layer { position: absolute; inset: 0; pointer-events: none; z-index: 5; }
+.gz-layer > * { pointer-events: auto; }
+.gz-catch { position: absolute; inset: 0; }
+.gz-menu { position: absolute; width: 160px; padding: 8px; display: flex; flex-direction: column; gap: 4px; }
+.gz-mrow { height: 43px; display: flex; align-items: center; padding-left: 10px; font-weight: 600; cursor: pointer; }
+.gz-mrow:not(.off):hover > svg.shape path { fill: #eef3fc; }
+.gz-mrow.off { cursor: default; }
+.gz-mrow.off > span { opacity: .45; }

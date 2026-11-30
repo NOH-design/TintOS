@@ -1,0 +1,75 @@
+/* 앱 · 계산기 (apps/CalculatorApp.qml, 창 394 × 530): 바탕 #fbfcff, 안쪽 여백 16, 키 사이 8.
+   키: 모서리 12, #cfffffff · 선 #e4e9f3, 연산 키 #ade2e9fd, "=" 강조색. 숫자 글꼴 Space Grotesk 16 / 600 (공학용 왼쪽 13). */
+.calc { position: relative; height: 100%; background: #fbfcff; outline: none; overflow: hidden; }
+.calc [hidden] { display: none !important; }
+
+/* 위 줄: 일반 · 공학용 · 단위 변환 (226 × 32, 알약), 오른쪽 기록 (58 × 32) */
+.calc-modes { position: absolute; left: 16px; top: 16px; width: 226px; height: 32px; padding: 3px; border-radius: 16px;
+  background: rgba(128,136,178,.14); display: flex; }
+.calc-mode { height: 26px; border-radius: 13px; display: grid; place-items: center; font-size: 12px; font-weight: 600; color: var(--subtle); cursor: pointer; }
+.calc-mode.on { background: #fff; font-weight: 700; color: var(--ink); cursor: default; }
+.calc-hbtn { position: absolute; right: 16px; top: 16px; width: 58px; height: 32px; border-radius: 16px; background: rgba(128,136,178,.14);
+  display: grid; place-items: center; font-size: 12px; font-weight: 650; color: var(--ink); cursor: pointer; }
+.calc-hbtn:hover { background: #fff; }
+.calc-hbtn.on { background: rgba(60,86,221,.12); }
+
+.calc-sums, .calc-units { position: absolute; left: 16px; right: 16px; top: 58px; bottom: 16px; }
+
+/* 표시칸: 높이 68, 모서리 14, #a8ffffff. 위에 계산한 식 12 (흐린 글자), 아래 값 25 / 700, 넘치면 왼쪽이 줄임표 */
+.calc-display { height: 68px; }
+.cd-line, .cd-expr, .ch-line, .ch-res, .cu-val { direction: rtl; text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cd-line bdi, .cd-expr bdi, .ch-line bdi, .ch-res bdi, .cu-val bdi { direction: ltr; unicode-bidi: isolate; }
+.calc-display > .cd-line { position: absolute; left: 16px; right: 16px; top: 8px; font-size: 12px; line-height: 16px; color: var(--muted); }
+.calc-display > .cd-expr { position: absolute; left: 16px; right: 16px; top: 0; height: 68px; line-height: 68px;
+  font-family: "Space Grotesk", sans-serif; font-size: 25px; font-weight: 700; color: var(--ink); }
+.calc-display > .cd-expr.low { top: 24px; height: 44px; line-height: 44px; }
+.calc-display > .cd-deg { position: absolute; left: 14px; top: 8px; font-size: 11px; line-height: 14px; font-weight: 700; color: var(--accent); }
+
+/* 키: 4칸 (공학용은 왼쪽에 3칸 더해 7칸) × 5줄 */
+.calc-keys { position: absolute; left: 0; right: 0; top: 80px; bottom: 0; display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.calc-keys.sci { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.ck { display: grid; place-items: center; cursor: pointer; font-family: "Space Grotesk", sans-serif; font-size: 16px; font-weight: 600; color: var(--ink); }
+.ck.small { font-size: 13px; }
+.ck.wide { grid-column: span 3; }
+.ck.eq { color: #fff; }
+.ck:hover > svg.shape path { fill: #fff; }
+.ck:active > svg.shape path { fill: #e8ecf8; }
+.ck.eq:hover > svg.shape path { fill: #3c56dd; }
+.ck.eq:active > svg.shape path { fill: #354dc5; }
+
+/* 기록: 키 자리를 덮는 판 (모서리 14). 줄 50 (위 식 12, 아래 값 16 / 700), 오른쪽 아래 "기록 지우기" 86 × 30 */
+.calc-hist { position: absolute; left: 0; right: 0; top: 80px; bottom: 0; }
+.ch-empty { position: absolute !important; inset: 0; display: grid; place-items: center; font-size: 12px; color: var(--muted); }
+.ch-list { position: absolute !important; left: 8px; right: 8px; top: 8px; bottom: 48px; overflow-y: auto; display: flex; flex-direction: column; gap: 2px; }
+.ch-row { flex: none; height: 50px; cursor: pointer; }
+.ch-row:hover > svg.shape path { fill: #fff; }
+.ch-row > .ch-line { position: absolute; left: 12px; right: 12px; top: 7px; font-size: 12px; line-height: 16px; color: var(--muted); }
+.ch-row > .ch-res { position: absolute; left: 12px; right: 12px; top: 24px; font-size: 16px; line-height: 21px; font-weight: 700; color: var(--ink); }
+.ch-clear { position: absolute !important; right: 10px; bottom: 10px; width: 86px; height: 30px; display: grid; place-items: center;
+  font-size: 12px; font-weight: 650; color: #ae718d; cursor: pointer; white-space: nowrap; }
+.ch-clear:hover > svg.shape path { fill: rgba(174,113,141,.24); }
+
+/* 단위 변환: 종류 (150 × 32), 카드 130 (위 단위와 값, 선, 아래 단위와 바꾼 값), 키 4 × 4 */
+.calc-chooser { height: 32px; display: flex; align-items: center; padding-left: 12px; cursor: pointer; font-size: 12px; font-weight: 650; color: var(--ink); }
+.calc-chooser > span { width: calc(100% - 34px); white-space: pre; overflow: hidden; text-overflow: ellipsis; }
+.calc-chooser > .cc-chev { position: absolute; right: 10px; top: 11px; }
+.calc-chooser:hover > svg.shape path { fill: #fff; }
+.calc-units > .calc-chooser.kind { position: absolute; left: 0; top: 0; width: 150px; }
+.calc-ucard { position: absolute; left: 0; right: 0; top: 42px; height: 130px; }
+.calc-ucard > .calc-chooser { position: absolute; left: 12px; width: 150px; }
+.calc-ucard > .calc-chooser.from { top: 16px; }
+.calc-ucard > .calc-chooser.to { top: 82px; }
+.calc-ucard > .cu-val { position: absolute; left: 170px; right: 16px; height: 40px; line-height: 40px;
+  font-family: "Space Grotesk", sans-serif; font-size: 22px; font-weight: 700; color: var(--ink); }
+.calc-ucard > .cu-val.from { top: 12px; }
+.calc-ucard > .cu-val.to { top: 78px; color: var(--accent); }
+.calc-ucard > .cu-rule { position: absolute; left: 12px; right: 12px; top: 64px; height: 1px; background: var(--line); }
+.calc-ukeys { position: absolute; left: 0; right: 0; top: 184px; bottom: 0; display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(4, minmax(0, 1fr)); gap: 8px; }
+
+/* 메뉴 (components/TintMenu.qml): 폭 200, 여백 8, 모서리 14, 판 #f9fbff · 선; 줄 43 (모서리 10, 글자 12 / 600), 고른 것 ✓ 강조색 */
+.calc-menu { position: fixed; z-index: 9000; width: 200px; padding: 8px; display: flex; flex-direction: column; gap: 4px; }
+.cm-row { height: 43px; flex: none; display: flex; align-items: center; padding: 0 12px 0 10px; font-size: 12px; font-weight: 600; color: var(--ink); cursor: pointer; white-space: pre; }
+.cm-row > b { margin-left: auto; font-weight: 400; color: var(--accent); }
+.cm-row:hover > svg.shape path { fill: #eef3fc; }

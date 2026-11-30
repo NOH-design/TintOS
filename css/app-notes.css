@@ -1,0 +1,90 @@
+/* 앱 · 메모 (apps/NotesApp.qml, 창 630 × 470): 바탕 흰색. 메뉴 줄 x 22 · y 8 (단추 높이 30, 모서리 9, 글자 13),
+   오른쪽 노트 / 음성 (132 × 32, 알약), 위 선 y 44, 쓰는 칸 여백 32 / 26 · 글자 14, 아래 47 (선 + 상태 12, 흐린 글자). */
+.notes { position: relative; height: 100%; background: #fff; overflow: hidden; }
+.notes [hidden] { display: none !important; }
+.notes textarea, .notes input { user-select: text; font-family: inherit; }
+
+.nt-menus { position: absolute; left: 22px; top: 8px; height: 30px; display: flex; gap: 2px; }
+.nt-mbtn { height: 30px; padding: 0 11px; display: grid; place-items: center; font-size: 13px; color: var(--ink); cursor: pointer; }
+.nt-mbtn:hover > svg.shape path, .nt-mbtn.on > svg.shape path { fill: #f4f6fb; }
+
+.nt-modes { position: absolute; right: 28px; top: 7px; width: 132px; height: 32px; padding: 3px; border-radius: 16px; background: rgba(128,136,178,.14); display: flex; }
+.nt-mode { width: 63px; height: 26px; border-radius: 13px; display: grid; place-items: center; font-size: 12px; font-weight: 600; color: var(--subtle); cursor: pointer; }
+.nt-mode.on { background: #fff; font-weight: 700; color: var(--ink); cursor: default; }
+
+.nt-rule { position: absolute; left: 32px; right: 32px; height: 1px; background: rgba(123,137,170,.12); }
+.nt-rule.top { top: 44px; }
+.nt-rule.foot { bottom: 46px; }
+
+/* 찾기 · 바꾸기 · 줄로 이동: x 24 · y 54, 칸 높이 34 (모서리 10, #f4f6fb, 누르면 강조색 선), 단추 34 높이 */
+.nt-bar { position: absolute; left: 24px; right: 24px; top: 54px; }
+.nt-row { position: absolute; left: 0; right: 0; top: 0; display: flex; gap: 8px; }
+.nt-row.repl { top: 42px; }
+.nt-field { flex: none; height: 34px; display: flex; align-items: center; padding: 0 10px; }
+.nt-field:focus-within > svg.shape path { stroke: var(--accent); }
+.nt-field > .nt-glyph { width: 15px; height: 15px; margin-right: 5px; flex: none; }
+.nt-field > input { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: transparent; padding: 0 0 0 2px; font-size: 12px; color: var(--ink); }
+.nt-field > input::placeholder { color: var(--muted); }
+.nt-field > input::selection { background: var(--accent); color: #fff; }
+.nt-field > .nt-count { margin-left: 10px; font-size: 11px; color: var(--muted); white-space: nowrap; }
+.nt-field > .nt-count.none { color: #ae718d; }
+.nt-x { position: absolute; right: 0; top: 0; width: 34px; height: 34px; display: grid; place-items: center; cursor: pointer; }
+.nt-x img { width: 14px; height: 14px; }
+.nt-x:hover > svg.shape path { fill: #f2f4fb; }
+
+/* 단추 (components/UiButton.qml): 바탕 #eef3fc · 선, 올리면 강조색 선, 누르는 중 옅은 강조색 · 96 %, 못 누를 때 #a2aec4.
+   subtle = 바탕 없음 */
+.nt-btn { flex: none; height: 34px; display: grid; place-items: center; font-size: 12px; font-weight: 600; color: var(--ink); cursor: pointer; white-space: nowrap;
+  transition: transform 120ms; }
+.nt-btn > svg.shape path { transition: fill 120ms; }
+.nt-btn:hover > svg.shape path { fill: #f2f6ff; stroke: var(--accent); }
+.nt-btn.subtle > svg.shape path { fill: transparent; stroke: transparent; }
+.nt-btn.subtle:hover > svg.shape path { fill: #f2f6ff; }
+.nt-btn.off { cursor: default; }
+.nt-btn.off > svg.shape path, .nt-btn.off:hover > svg.shape path { fill: #a2aec4; stroke: #dce3ef; }
+.nt-btn.subtle.off > svg.shape path { stroke: transparent; }
+.nt-btn:not(.off):active { transform: scale(.96); color: var(--accent); }
+.nt-btn:not(.off):active > svg.shape path { fill: rgba(60,86,221,.12); stroke: transparent; }
+
+/* 쓰는 칸 */
+.nt-area { position: absolute; left: 0; right: 0; top: 45px; bottom: 47px; width: 100%; resize: none; border: 0; outline: 0; background: transparent;
+  padding: 26px 32px 16px; font-size: 14px; line-height: 1.45; color: var(--ink); scrollbar-width: thin; scrollbar-color: rgba(89,107,134,.35) transparent; }
+.nt-area::placeholder { color: var(--muted); }
+.nt-area::selection { background: var(--accent); color: #fff; }
+.nt-area.nowrap { white-space: pre; overflow-x: auto; }
+/* 고른 글 칠한 층: 쓰는 칸과 같은 자리 · 글꼴 · 여백, 글자는 투명, 고른 부분만 강조색 위 흰 글자 */
+.nt-hl { position: absolute; left: 0; overflow: hidden; pointer-events: none; padding: 26px 32px 16px; font-size: 14px; line-height: 1.45;
+  white-space: pre-wrap; overflow-wrap: break-word; color: transparent; }
+.nt-hl.nowrap { white-space: pre; }
+.nt-hl mark { background: var(--accent); color: #fff; }
+
+/* 아래 줄 */
+.nt-status { position: absolute; left: 32px; bottom: 0; height: 47px; line-height: 47px; max-width: calc(100% - 300px); font-size: 12px; color: var(--muted);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nt-info { position: absolute; right: 32px; bottom: 0; height: 47px; line-height: 47px; font-size: 12px; color: var(--muted); white-space: pre; }
+
+/* 음성: 녹음 버튼 64 (x 32, 빨강 14 %, 가운데 점 26), 오른쪽 x 116에 제목 16 / 700과 안내 12. 녹음을 못 하면 버튼 40 % */
+.nt-voice { position: absolute; left: 0; right: 0; top: 45px; bottom: 47px; display: none; }
+.notes[data-mode="voice"] .nt-voice { display: block; }
+.notes[data-mode="voice"] .nt-area, .notes[data-mode="voice"] .nt-menus, .notes[data-mode="voice"] .nt-bar { display: none !important; }
+.nv-rec { position: absolute; left: 0; right: 0; top: 0; height: 128px; }
+.nv-key { position: absolute; left: 32px; top: 32px; width: 64px; height: 64px; border-radius: 32px; background: rgba(174,113,141,.14); opacity: .4;
+  display: grid; place-items: center; cursor: default; }
+.nv-key > i { width: 26px; height: 26px; border-radius: 13px; background: #ae718d; }
+.nv-text { position: absolute; left: 116px; right: 32px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 4px; }
+.nv-text b { font-size: 16px; font-weight: 700; line-height: 21px; color: var(--ink); }
+.nv-text span { font-size: 12px; line-height: 16px; color: var(--muted); }
+.nt-rule.mid { top: 128px; }
+.nv-empty { position: absolute; left: 32px; top: 138px; height: 34px; line-height: 34px; font-size: 12px; color: var(--muted); }
+
+/* 메뉴 (components/TintMenu.qml): 폭 216, 여백 8, 모서리 14, #f9fbff · 선; 줄 43 (모서리 10), 글자 12 / 600,
+   오른쪽에 단축키 12 (흐린 글자) · ✓ 강조색 · › 15. 못 쓰는 줄 45 % */
+.nt-menu { position: fixed; z-index: 9000; width: 216px; padding: 8px; display: flex; flex-direction: column; gap: 4px; }
+.nm-row { flex: none; height: 43px; display: flex; align-items: center; padding: 0 12px 0 10px; font-size: 12px; font-weight: 600; color: var(--ink); cursor: default; white-space: nowrap; }
+.nm-row > em { margin-left: auto; padding-left: 10px; font-style: normal; font-size: 12px; font-weight: 400; color: var(--muted); }
+.nm-row > em.sub { font-size: 15px; }
+.nm-row > em.chk { color: var(--accent); }
+.nm-row:not(.off):hover > svg.shape path, .nm-row.open > svg.shape path { fill: #eef3fc; }
+.nm-row.off { opacity: .45; }
+.nm-sep { flex: none; height: 8px; position: relative; }
+.nm-sep::after { content: ""; position: absolute; left: 8px; right: 8px; top: 3.5px; height: 1px; background: var(--line); }

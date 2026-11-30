@@ -1,0 +1,47 @@
+/* 앱 · TempleBench (BenchApp.qml). 바탕 #fbfcff, 열 x 18 · 사이 14 · 위 16 · 아래 18.
+   카드 78 · 모서리 14 · #a8ffffff (제목 12, 값 Space Grotesk 25 / 700), 항목 34 · 모서리 10 (2열, 사이 4 · 8),
+   테스트 단추 46 · 모서리 16, 결과 줄 58 · 모서리 12 · inner, 잰 값 줄 26. */
+.bn { height: 100%; overflow-y: auto; overflow-x: hidden; background: #fbfcff; }
+.bn-col { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 14px; }
+.bn-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.bn-card { height: 78px; }
+.bn-card span { position: absolute; left: 14px; top: 11px; font-size: 12px; line-height: 16px; color: var(--muted); }
+.bn-card b { position: absolute; left: 14px; right: 10px; top: 33px; font-family: "Space Grotesk", sans-serif; font-size: 25px; font-weight: 700; line-height: 32px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bn-h { padding-top: 4px; font-size: 15px; font-weight: 700; }
+.bn-picks { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(5, 34px); grid-auto-flow: column; row-gap: 4px; column-gap: 8px; }
+.bn-picks.busy { opacity: .6; }
+.bn-pick { height: 34px; display: flex; align-items: center; cursor: pointer; }
+.bn-picks:not(.busy) .bn-pick:hover > svg.shape path { fill: #eef3fc; }
+.bn-pick i { position: absolute !important; left: 6px; top: 7px; width: 20px; height: 20px; border-radius: 10px; box-shadow: inset 0 0 0 1.5px #c9cdd6; }
+.bn-pick.on i { background: var(--accent); box-shadow: none; }
+.bn-pick i svg { display: block; }
+.bn-pick span { padding-left: 36px; font-size: 14px; }
+.bn-note, .bn-error { font-size: 12px; line-height: 1.45; color: var(--muted); }
+.bn-error { color: #ae718d; }
+.bn-error[hidden] { display: none; }
+
+.bn-run { height: 46px; display: grid; place-items: center; cursor: pointer; color: #fff; font-size: 12px; font-weight: 600; transition: transform 120ms; }
+.bn-run:active { transform: scale(.96); }
+.bn-run > svg.sheen { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+.bn-progress { position: absolute !important; left: 16px; top: 39px; height: 3px; border-radius: 1.5px; background: rgba(255,255,255,.7); transition: width 200ms cubic-bezier(.33,1,.68,1); }
+
+.bn-results { display: flex; flex-direction: column; gap: 14px; }
+.bn-results:empty { display: none; }
+.bn-rtitle { padding-top: 6px; display: flex; align-items: baseline; gap: 12px; }
+.bn-rtitle h4 { font-size: 15px; font-weight: 700; }
+.bn-rtitle span { font-size: 12px; color: var(--muted); white-space: pre; }
+.bn-row { flex: none; height: 58px; overflow: hidden; transition: height 160ms cubic-bezier(.33,1,.68,1); }
+.bn-rhead { position: relative; height: 58px; cursor: pointer; }
+.bn-rtext { position: absolute; left: 14px; right: 136px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 3px; }
+.bn-rtext > * { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bn-rtext b { font-size: 13px; font-weight: 650; }
+.bn-rtext span { font-size: 12px; color: var(--muted); }
+.bn-status { position: absolute; right: 40px; top: 50%; transform: translateY(-50%); font-size: 12px; font-weight: 650; }
+.bn-chev { position: absolute; right: 16px; top: 24px; }
+.bn-more { position: relative; margin: 0 14px; }
+.bn-line { height: 26px; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid rgba(220,227,239,.6); }
+.bn-line span { width: 60%; font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bn-line b { width: 38%; text-align: right; font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bn-details { padding: 8px 0; font-size: 12px; line-height: 1.3; color: var(--muted); }
+.bn-report { height: 34px; display: flex; align-items: center; font-size: 12px; color: var(--muted); }

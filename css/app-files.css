@@ -1,0 +1,133 @@
+/* 파일 관리자 (apps/FilesApp.qml), 클라우드 테마. 창 980 × 600.
+   왼쪽 목록 220 (#fbfcfe, 오른쪽 선 #1a7b89aa), 줄 40 · 모서리 12 · 글자 12, 고른 줄은 흰 바탕 · 선 #9e8faad8.
+   ← → 30 · 모서리 10, 경로 12 / 650, 검색 30 → 180. 동작 줄 30 (글리프 14, 사이 6, 양쪽 7).
+   제목 20 / 800, 카드 칸 168 이상 × 136, 카드 모서리 14 (흰 바탕 · 선 #e6eaf3, 고른 것 #eef1fb · #9e8faad8), 글리프 판 36 · 모서리 10.
+   오른쪽 판 232: 미리보기(높이의 58%) 위, 최근 파일 아래. */
+.fz { position: relative; height: 100%; background: #fff; overflow: hidden; outline: none; font-size: 12px; color: var(--ink); }
+.fz img { flex: none; }
+
+/* 왼쪽 목록 */
+.fz-side { position: absolute; left: 0; top: 0; bottom: 0; width: 220px; background: #fbfcfe; border-right: 1px solid rgba(123,137,170,.10); }
+.fz-side-col { position: absolute; left: 13px; top: 14px; width: 194px; display: flex; flex-direction: column; gap: 4px; }
+.fz-place { height: 40px; display: flex; align-items: center; gap: 8px; padding-left: 12px; font-weight: 500; cursor: pointer; }
+.fz-place img { width: 16px; height: 16px; }
+.fz-place span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fz-place.on { font-weight: 650; cursor: default; }
+.fz-place:not(.on):hover > svg.shape path { fill: #f2f4fb; }
+.fz-sec { padding: 16px 0 6px 8px; color: var(--muted); }
+
+/* 위: ← → · 경로 · 검색 */
+.fz-main { position: absolute; left: 220px; top: 0; right: 0; bottom: 0; }
+.fz-nav { position: absolute; left: 22px; top: 14px; right: 0; height: 34px; display: flex; align-items: center; gap: 6px; }
+.fz-navb { flex: none; width: 30px; height: 30px; display: grid; place-items: center; font-size: 15px; color: var(--subtle); cursor: pointer; }
+.fz-navb.off { cursor: default; }
+.fz-navb.off span { color: var(--muted); opacity: .5; }
+.fz-navb:not(.off):hover > svg.shape path { fill: #f2f4fb; }
+/* 경로: 길면 앞쪽을 줄임 (ElideLeft) */
+.fz-crumbs { flex: none; width: calc(100% - 148px); margin-left: 10px; font-weight: 650; white-space: pre; overflow: hidden; text-overflow: ellipsis; direction: rtl; text-align: left; }
+.fz-search { position: absolute; right: 22px; top: 16px; width: 30px; height: 30px; cursor: pointer; }
+.fz-search.open { width: 180px; cursor: text; }
+.fz-search:not(.open):hover > svg.shape path { fill: #f2f4fb; }
+.fz-search > img { position: absolute; left: 8px; top: 7.5px; width: 15px; height: 15px; }
+.fz-search > input { position: absolute; left: 26px; top: 0; width: calc(100% - 30px); height: 30px; display: none; border: 0; outline: 0; background: none;
+  padding-left: 2px; font: inherit; font-size: 12px; color: var(--ink); }
+.fz-search.open > input { display: block; }
+.fz-search input::placeholder { color: var(--muted); }
+
+/* 동작 줄 */
+.fz-acts { position: absolute; left: 22px; top: 58px; height: 30px; display: flex; gap: 2px; }
+.fz-act { flex: none; height: 30px; padding: 0 7px; display: flex; align-items: center; justify-content: center; color: var(--subtle); white-space: nowrap; cursor: pointer; }
+.fz-act .in { display: flex; align-items: center; gap: 6px; }
+.fz-act img { width: 14px; height: 14px; }
+.fz-act.strong { font-weight: 650; color: var(--ink); }
+.fz-act.danger { color: #ae718d; }
+.fz-act.off { cursor: default; }
+.fz-act.off .in { opacity: .45; }
+.fz-act:not(.off):hover > svg.shape path { fill: #f2f4fb; }
+.fz-gap { flex: none; width: 10px; }
+
+/* 제목 */
+.fz-head { position: absolute; left: 22px; top: 104px; right: 22px; display: flex; flex-direction: column; gap: 3px; white-space: nowrap; }
+.fz-head b { font-size: 20px; font-weight: 800; line-height: 26px; overflow: hidden; text-overflow: ellipsis; }
+.fz-head span { color: var(--muted); overflow: hidden; text-overflow: ellipsis; }
+
+/* 카드 */
+.fz-grid { position: absolute; left: 22px; top: 156px; bottom: 12px; overflow-x: hidden; overflow-y: auto; scrollbar-width: thin; scrollbar-color: rgba(89,107,134,.35) transparent; }
+.fz-cells { display: flex; flex-wrap: wrap; align-content: flex-start; }
+.fz-cell { flex: none; height: 136px; }
+.fz-card { width: calc(100% - 10px); height: 126px; }
+.fz-card.cut { opacity: .55; }
+.fz-card > .gl { position: absolute; left: 14px; top: 14px; width: 36px; height: 36px; display: grid; place-items: center; }
+.fz-card > .gl img { width: 18px; height: 18px; }
+.fz-card > .nm { position: absolute; left: 14px; right: 14px; top: 64px; font-weight: 750; white-space: nowrap; overflow: hidden; }
+.fz-card > .sz { position: absolute; left: 14px; right: 14px; top: 84px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fz-card > .bar { position: absolute; left: 14px; right: 14px; top: 106px; height: 5px; border-radius: 3px; background: rgba(128,136,178,.25); }
+.fz-card > .bar i { display: block; height: 5px; border-radius: 3px; background: var(--accent); }
+.fz-empty { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); }
+
+/* 오른쪽 판: 미리보기 · 최근 파일 */
+.fz-pane { position: absolute; right: 0; top: 96px; bottom: 0; width: 232px; border-left: 1px solid #dce3ef; }
+.fz-pane[hidden] { display: none; }
+.fz-prev { position: relative; }
+.fz-pane h4 { position: absolute; left: 16px; top: 14px; font-size: 12px; font-weight: 750; }
+.fz-pane .hint { position: absolute; left: 16px; right: 16px; top: 44px; color: var(--muted); }
+.fz-pbox { position: absolute; left: 16px; right: 16px; top: 42px; overflow: hidden; }
+.fz-pbox > img.pic { position: absolute; left: 6px; top: 6px; width: calc(100% - 12px); height: calc(100% - 12px); object-fit: contain; }
+.fz-pbox > .txt { position: absolute; inset: 10px; font-size: 11px; line-height: 1.25; color: var(--subtle); white-space: pre-wrap; word-break: break-all; overflow: hidden; }
+.fz-pbox > img.glyph { position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; margin: -22px 0 0 -22px; }
+.fz-pinfo { position: absolute; left: 16px; right: 16px; display: flex; flex-direction: column; gap: 3px; color: var(--muted); white-space: nowrap; }
+.fz-pinfo b { font-size: 13px; font-weight: 650; color: var(--ink); overflow: hidden; }
+.fz-pinfo span { overflow: hidden; text-overflow: ellipsis; }
+.fz-recent { position: absolute; left: 0; right: 0; bottom: 0; border-top: 1px solid #dce3ef; overflow: hidden; }
+.fz-rlist { position: absolute; left: 10px; right: 10px; top: 40px; display: flex; flex-direction: column; gap: 2px; }
+.fz-rrow { height: 30px; display: flex; align-items: center; cursor: pointer; }
+.fz-rrow img { position: absolute; left: 6px; top: 8px; width: 14px; height: 14px; }
+.fz-rrow span { position: absolute; left: 28px; right: 6px; white-space: nowrap; overflow: hidden; }
+.fz-rrow:hover > svg.shape path { fill: #f2f4fb; }
+
+/* 메뉴 (TintMenu): 폭 216, 여백 8, 모서리 14, 줄 43 · 모서리 10, 글리프 19, 글자 12 / 600 */
+.fz-layer { position: absolute; inset: 0; z-index: 30; pointer-events: none; }
+.fz-layer > * { pointer-events: auto; }
+.fz-catch { position: absolute; inset: 0; }
+.fz-menu { position: absolute; width: 216px; padding: 8px; display: flex; flex-direction: column; gap: 4px; }
+.fz-mrow { height: 43px; display: flex; align-items: center; padding-left: 10px; cursor: pointer; }
+.fz-mrow .in { display: flex; align-items: center; gap: 12px; font-weight: 600; }
+.fz-mrow img { width: 19px; height: 19px; }
+.fz-mrow em { position: absolute; right: 12px; font-style: normal; color: var(--muted); }
+.fz-mrow:not(.off):not(.danger):hover > svg.shape path { fill: #eef3fc; }
+.fz-mrow.off { cursor: default; }
+.fz-mrow.off > :not(svg) { opacity: .45; }
+.fz-mrow.danger, .fz-mrow.danger em { color: #fff; }
+.fz-msep { height: 8px; position: relative; }
+.fz-msep::after { content: ""; position: absolute; left: 8px; right: 8px; top: 3.5px; height: 1px; background: #dce3ef; }
+
+/* 작은 창 (이름 · 속성 · 휴지통 비우기): 뒤를 흐리게 #99eef1f8, 판 #f9fbff · 선 #dce3ef · 모서리 16 */
+.fz-dim { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(238,241,248,.6); outline: none; }
+.fz-dlg { padding: 24px; display: flex; flex-direction: column; gap: 8px; }
+.fz-dim.props .fz-dlg { padding: 20px; gap: 6px; }
+.fz-dim.small .fz-dlg { padding: 20px; gap: 8px; }
+.fz-dlg h3 { font-size: 17px; font-weight: 700; }
+.fz-dlg h4 { font-size: 15px; font-weight: 700; }
+.fz-dlg p { font-size: 12px; line-height: 1.2; }
+.fz-dlg .sp2 { height: 2px; } .fz-dlg .sp4 { height: 4px; } .fz-dlg .sp6 { height: 6px; } .fz-dlg .sp8 { height: 8px; }
+.fz-field { height: 43px; }
+.fz-field input { width: 100%; height: 43px; padding: 0 12px; border: 0; outline: 0; background: none; font: inherit; font-size: 12px; color: var(--ink); }
+.fz-field input::placeholder { color: var(--muted); }
+.fz-err { margin-top: -2px; color: #ae718d; }
+.fz-btns { height: 38px; display: flex; justify-content: space-between; }
+.fz-btns.end { justify-content: flex-end; }
+/* UiButton: 높이 38, 모서리 12, 바탕 #eef3fc · 선 #dce3ef(올리면 강조색), 글자 12 / 600, 누르는 중 96% */
+.fz-ub { height: 38px; display: grid; place-items: center; font-weight: 600; cursor: pointer; transition: transform 120ms; }
+.fz-ub.fill { color: #fff; }
+.fz-ub:not(.fill):hover > svg.shape path { fill: #f3f6fe; stroke: var(--accent); }
+.fz-ub:active { transform: scale(.96); color: var(--accent); }
+.fz-ub:active > svg.shape path { fill: rgba(60,86,221,.12); stroke: transparent; }
+.fz-ph { display: flex; align-items: center; gap: 12px; }
+.fz-ph > .gl { flex: none; width: 44px; height: 44px; display: grid; place-items: center; }
+.fz-ph > .gl img { width: 22px; height: 22px; }
+.fz-ph > div:last-child { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.fz-ph b { font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fz-ph span { color: var(--muted); }
+.fz-prow { height: 32px; display: flex; align-items: center; }
+.fz-prow span { position: absolute; left: 12px; width: 76px; color: var(--muted); }
+.fz-prow b { position: absolute; left: 92px; right: 12px; font-weight: 400; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; user-select: text; }

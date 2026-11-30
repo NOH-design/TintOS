@@ -1,0 +1,359 @@
+/* 창 · 설정 (qml/apps/SettingsApp.qml, components/TintSwitch · TintSlider · TintSelect · TintField · UiButton).
+   값은 QML 그대로, 1 CSS px = QML 1 px. 색은 src/scenetheme.h — 클라우드(기본) · 샌드(m_sand) · 미드나잇(mix의 밤 쪽).
+   테마는 <html data-theme="cloud | sand | midnight">, 고른 것은 localStorage "tintos-theme" (js/app-settings.js). */
+
+/* ── 테마: base.css의 토큰과 바탕화면 ── */
+:root {
+  --st-inner: #eef3fc; --st-inner-hover: #f6f9ff; --st-button: #f3f6fd; --st-panel: #f9fbff;
+  --st-soft: rgba(60,86,221,.12); --st-link: #3c56dd; --st-danger: #ae718d; --st-accent-light: #4563fe;
+  --st-bg: #fff; --st-side: rgba(190,204,233,.059); --st-sideline: rgba(123,137,170,.10);
+  --st-box: rgba(255,255,255,.66); --st-boxline: #e6eaf3;
+  --st-sel: #fff; --st-selline: #e3e8f2; --st-hover: #f2f4fb;
+  --st-search: #fff; --st-searchline: #e3e8f2;
+  --st-card: rgba(255,255,255,.8); --st-cardline: rgba(255,255,255,.48);
+  --st-choice: rgba(255,255,255,.8); --st-choiceline: #e3e8f2;
+  --st-expand: rgba(255,255,255,.58); --st-expandline: rgba(151,167,198,.11);
+  --st-sw-off: #eaeef6; --st-sw-offh: #e4e9f3; --st-sw-line: #d6deeb; --st-knob-line: rgba(39,53,77,.12);
+  --st-tr: #e4e9f3; --st-trline: #c5d0e5;
+  --st-seg: rgba(128,136,178,.14); --st-segon: #fff;
+  --st-check: #fff; --st-checkline: rgba(151,167,198,.56);
+  --st-list: #fff; --st-rule: #f0f2f6; --st-dim: rgba(238,241,248,.6);
+  --st-mini: #e5ecf7; --st-miniline: #c9d2e6; --st-dot: #c4cde0;
+}
+:root[data-theme="sand"] {
+  --accent: #a3673e; --line: #e2d9cd;
+  --st-inner: #faf3e9; --st-inner-hover: #fffbf2; --st-panel: #f9f5ee;
+  --st-soft: rgba(163,103,62,.12); --st-link: #a3673e; --st-accent-light: #bb7647;
+}
+:root[data-theme="midnight"] {
+  --ink: #f2f5ff; --subtle: #b1bdd4; --muted: #c6d0e6; --accent: #606ba4; --line: #62728e; --status: #c6d0e6;
+  --st-inner: #364561; --st-inner-hover: #384865; --st-button: #414f69; --st-panel: #2d3b56;
+  --st-soft: rgba(96,107,164,.2); --st-link: #a3adf0; --st-danger: #ff8fa3; --st-accent-light: #6e7bbd;
+  --st-bg: #2b344e; --st-side: #262f47; --st-sideline: rgba(181,196,224,.15);
+  --st-box: rgba(58,70,100,.15); --st-boxline: rgba(255,255,255,.15);
+  --st-sel: rgba(96,107,164,.24); --st-selline: transparent; --st-hover: rgba(255,255,255,.12);
+  --st-search: rgba(58,70,100,.15); --st-searchline: rgba(255,255,255,.15);
+  --st-card: rgba(58,70,100,.09); --st-cardline: rgba(255,255,255,.12);
+  --st-choice: rgba(58,70,100,.09); --st-choiceline: rgba(255,255,255,.12);
+  --st-expand: rgba(255,255,255,.12); --st-expandline: rgba(255,255,255,.12);
+  --st-sw-off: #3a4664; --st-sw-offh: #3a4664; --st-sw-line: #4d5a78; --st-knob-line: rgba(0,0,0,.2);
+  --st-tr: #3a4664; --st-trline: #4d5a78;
+  --st-segon: rgba(255,255,255,.24);
+  --st-check: rgba(255,255,255,.12); --st-checkline: rgba(255,255,255,.3);
+  --st-list: rgba(255,255,255,.12); --st-rule: rgba(255,255,255,.08); --st-dim: rgba(16,22,36,.5);
+  --st-mini: #2b344e; --st-miniline: rgba(255,255,255,.2); --st-dot: #5a6684;
+}
+/* 바탕화면: 테마마다 Wallpaper.qml을 그린 그림 (docs/design/img/배경-*.png를 1920 × 1080으로) */
+#wall { transition: background-image 280ms cubic-bezier(.4,0,.2,1); }
+:root[data-theme="sand"] #wall { background-image: url(../img/apps/settings/wallpaper-sand.jpg); }
+:root[data-theme="midnight"] #wall { background-image: url(../img/apps/settings/wallpaper-midnight.jpg); }
+:root[data-theme="sand"], :root[data-theme="sand"] body { background: #f5ebdf; }
+:root[data-theme="midnight"], :root[data-theme="midnight"] body { background: #19263e; }
+/* 미드나잇의 앱 창 틀 (WindowFrame.qml의 Scene.dark 쪽): 바탕 #fb2b344e, 선 #4d8faad8, 제목줄 #ad2b344e */
+:root[data-theme="midnight"] .win > svg.shape path { fill: rgba(43,52,78,.98); stroke: rgba(143,170,216,.30); }
+:root[data-theme="midnight"] .win-title { background: rgba(43,52,78,.68); border-bottom-color: rgba(181,196,224,.15); }
+:root[data-theme="midnight"] .win-icon > svg.shape path { fill: rgba(96,107,164,.2); }
+:root[data-theme="midnight"] .win-btn > svg.shape path { fill: rgba(43,52,78,.15); stroke: rgba(255,255,255,.2); }
+:root[data-theme="midnight"] .win-btn:hover > svg.shape path { fill: rgba(255,255,255,.2); }
+:root[data-theme="midnight"] .win-btn img, :root[data-theme="midnight"] .win-icon img { filter: brightness(0) invert(1) opacity(.85); }
+
+/* ── 창 안: 옆 목록 240 + 본문 ── */
+.stz { position: relative; display: flex; height: 100%; background: var(--st-bg); color: var(--ink); }
+.stz [hidden] { display: none !important; }
+.st-side { flex: none; width: 240px; height: 100%; overflow-y: auto; overflow-x: hidden; background: var(--st-side); scrollbar-width: none;
+  box-shadow: inset -1px 0 0 var(--st-sideline); padding: 8px 16px 12px 20px; }
+.st-side-col { display: flex; flex-direction: column; gap: 6px; }
+.st-side-title { padding: 14px 0 14px 6px; font-size: 22px; font-weight: 700; line-height: 1.3; }
+.st-search { height: 38px; flex: none; }
+.st-search > svg.shape path { fill: var(--st-search); stroke: var(--st-searchline); }
+.st-search.focus > svg.shape path { stroke: var(--accent); }
+.st-search img { position: absolute !important; left: 12px; top: 11.5px; width: 15px; height: 15px; }
+.st-search input, .st-find input { position: absolute !important; top: 0; height: 100%; border: 0; outline: 0; background: none; padding: 0 0 0 2px;
+  font: inherit; font-size: 12px; color: var(--ink); }
+.st-search input { left: 32px; width: calc(100% - 40px); }
+.stz input::placeholder { color: var(--muted); opacity: 1; }
+.st-nav { display: flex; flex-direction: column; gap: 6px; }
+.st-row { height: 50px; display: flex; align-items: center; gap: 10px; padding-left: 14px; cursor: pointer; font-size: 14px; line-height: 1.3; }
+.st-row > svg.shape path { fill: transparent; stroke: transparent; }
+.st-row:hover > svg.shape path { fill: var(--st-hover); }
+.st-row.on > svg.shape path { fill: var(--st-sel); stroke: var(--st-selline); }
+.st-row img { width: 19px; height: 19px; flex: none; }
+.st-found { flex-direction: column; align-items: stretch; justify-content: center; gap: 2px; padding: 0 14px; }
+.st-found b, .st-found span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.st-found b { font-size: 14px; font-weight: 400; }
+.st-found span { font-size: 12px; color: var(--muted); }
+.st-none { padding: 6px 0 0 6px; font-size: 12px; color: var(--muted); }
+
+.st-main { flex: 1; min-width: 0; height: 100%; overflow-y: auto; overflow-x: hidden; scrollbar-width: thin; scrollbar-color: rgba(128,136,178,.35) transparent; }
+.st-col { margin-left: 32px; width: calc(100% - 66px); display: flex; flex-direction: column; gap: 18px; padding-bottom: 12px; }
+.st-head { height: 64px; display: flex; align-items: flex-end; }
+.st-head h1 { font-size: 24px; font-weight: 700; line-height: 1.3; margin-bottom: -2px; }
+.st-page { display: flex; flex-direction: column; gap: 12px; }
+.st-page.wide { gap: 14px; }
+.st-sub { font-size: 16px; font-weight: 600; line-height: 1.3; }
+.st-sub.pad { padding-top: 6px; }
+.st-h13 { font-size: 13px; font-weight: 750; line-height: 1.3; padding-top: 8px; }
+
+/* 상자 (Box): 모서리 16, #a8ffffff, 선 #e6eaf3, 안쪽 16 · 제목 16 / 600 */
+.st-box { padding: 16px; }
+.st-box.p21 { padding: 21px; }
+.st-box.p20 { padding: 20px; }
+.st-box.p17 { padding: 16px 17px; }
+.st-box > svg.shape path { fill: var(--st-box); stroke: var(--st-boxline); }
+.st-bc { display: flex; flex-direction: column; gap: 2px; }
+.st-bt { font-size: 16px; font-weight: 600; line-height: 1.3; }
+.st-box > .st-bc > .st-bt:first-child.under { padding-bottom: 6px; }
+.st-corner { position: absolute !important; right: 16px; top: 11px; display: flex; gap: 8px; }
+.st-desc { font-size: 12px; color: var(--muted); line-height: 1.3; }
+.st-t12 { font-size: 12px; line-height: 1.3; }
+.st-l15 { font-size: 15px; font-weight: 550; line-height: 1.3; }
+.st-v13 { font-size: 13px; line-height: 1.3; }
+.st-between { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.st-btns { display: flex; gap: 6px; flex: none; }
+
+/* 줄 (Line): 높이 40 (설명이 아래면 48), 이름 12, 설명 11 */
+.st-line { display: flex; align-items: center; gap: 12px; height: 40px; }
+.st-line.tall { height: 48px; }
+.st-line.h36 { height: 36px; }
+.st-line.h44 { height: 44px; }
+.st-line .lt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.st-line .lt b { font-size: 12px; font-weight: 400; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.st-line .lt b.strong { font-weight: 650; }
+.st-line .lt span { font-size: 11px; color: var(--muted); line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.st-line .lt span.n12 { font-size: 12px; }
+.st-line .hold { display: flex; align-items: center; gap: 8px; flex: none; }
+.st-line .hold > .note { font-size: 12px; color: var(--muted); }
+
+/* 스위치 (TintSwitch): 44 × 26, 손잡이 20 */
+.st-sw { position: relative; flex: none; width: 44px; height: 26px; border-radius: 13px; cursor: pointer; background: var(--st-sw-off);
+  box-shadow: inset 0 0 0 1px var(--st-sw-line); transition: background-color 160ms; }
+.st-sw:hover { background-color: var(--st-sw-offh); }
+.st-sw.on { background-color: var(--accent); box-shadow: inset 0 0 0 1px var(--st-accent-light);
+  background-image: linear-gradient(137deg, rgba(255,255,255,.24) 0%, rgba(255,255,255,.07) 32%, rgba(255,255,255,0) 72%); }
+.st-sw.on::before { content: ""; position: absolute; inset: 0; border-radius: 13px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.26); }
+.st-sw > i { position: absolute; left: 3px; top: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff;
+  box-shadow: inset 0 0 0 1px var(--st-knob-line); transition: left 180ms cubic-bezier(.33,1,.68,1); }
+.st-sw.on > i { left: 21px; }
+.st-sw.off-dim { opacity: .45; pointer-events: none; }
+
+/* 막대 (TintSlider): 높이 28, 막대 11, 손잡이 19 (흰 테 2) */
+.st-sl { --p: 0; position: relative; flex: none; height: 28px; cursor: pointer; touch-action: none; }
+.st-sl .tr { position: absolute; left: 6px; right: 6px; top: 8.5px; height: 11px; border-radius: 5.5px; background: var(--st-tr); box-shadow: inset 0 0 0 1px var(--st-trline); }
+.st-sl .fi { position: absolute; left: 0; top: 0; bottom: 0; width: calc(var(--p) * 100%); border-radius: 5.5px; background: var(--accent); }
+.st-sl .kn { position: absolute; top: 4.5px; left: calc(6px + var(--p) * (100% - 31px)); width: 19px; height: 19px; border-radius: 50%;
+  background: var(--accent); box-shadow: inset 0 0 0 2px #fff; transition: transform 120ms; }
+.st-sl.drag .kn { transform: scale(1.12); }
+.st-grow { flex: 1; min-width: 0; }
+
+/* 고르기 (TintSelect): 높이 36, 모서리 10, 글자 12, 화살표 10 × 6 */
+.st-sel { flex: none; height: 36px; display: flex; align-items: center; padding: 0 34px 0 10px; font-size: 12px; cursor: pointer; }
+.st-sel > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.st-sel > svg.shape path { fill: var(--st-button); stroke: var(--line); }
+.st-sel:hover > svg.shape path, .st-sel.open > svg.shape path { stroke: var(--accent); }
+.st-sel > svg.chev { position: absolute !important; right: 12px; top: 15px; width: 10px; height: 6px; overflow: visible; }
+.st-pop { position: fixed; z-index: 9000; padding: 6px; display: flex; flex-direction: column; gap: 2px; font-family: "IBM Plex Sans KR", sans-serif; color: var(--ink); }
+.st-pop > svg.shape path { fill: var(--st-panel); stroke: var(--line); }
+.st-opt { height: 36px; display: flex; align-items: center; padding: 0 10px; font-size: 12px; font-weight: 600; cursor: pointer; }
+.st-opt > span { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.st-opt > em { font-style: normal; font-size: 12px; font-weight: 400; color: var(--st-link); }
+.st-opt > svg.shape path { fill: transparent; }
+.st-opt:hover > svg.shape path, .st-opt.cur > svg.shape path { fill: var(--st-inner); }
+
+/* 단추 (UiButton): 높이 38, 모서리 12, 글자 12 / 600 — 기본 · primary(강조) · subtle(바탕 없음), 누르는 동안 96 % */
+.st-btn { flex: none; display: inline-grid; place-items: center; height: 38px; padding: 0 6px; font-size: 12px; font-weight: 600; cursor: pointer;
+  white-space: nowrap; transition: transform 120ms; color: var(--ink); }
+.st-btn > svg.shape path { fill: var(--st-inner); stroke: var(--line); transition: fill 120ms; }
+.st-btn:hover > svg.shape path { fill: var(--st-inner-hover); stroke: var(--accent); }
+.st-btn.subtle > svg.shape path { fill: transparent; stroke: transparent; }
+.st-btn.subtle:hover > svg.shape path { fill: var(--st-inner-hover); stroke: transparent; }
+.st-btn.primary { color: #fff; }
+.st-btn.primary > svg.shape path { fill: var(--accent); stroke: transparent; }
+.st-btn:active { transform: scale(.96); color: var(--accent); }
+.st-btn:active > svg.shape path { fill: var(--st-soft); stroke: transparent; }
+.st-btn:active > svg.sheen { display: none; }
+.st-btn.off { pointer-events: none; color: #fff; }
+.st-btn.off > svg.shape path { fill: #a2aec4; stroke: transparent; }
+.st-btn > svg.sheen, .st-pill-sheen { position: absolute !important; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+
+/* 펼치기 / 접기 (Fold): 13, 보조 글자 */
+.st-fold { flex: none; font-size: 13px; color: var(--muted); cursor: pointer; white-space: nowrap; line-height: 1.3; }
+/* 키 (KeyCap): 높이 24, 모서리 6 */
+.st-key { flex: none; height: 24px; padding: 0 7px; display: inline-grid; place-items: center; font-size: 12px; line-height: 1; }
+.st-key.h22 { height: 22px; }
+.st-key > svg.shape path { fill: var(--st-inner); stroke: var(--line); }
+/* 칸 줄 (시스템 정보 · 연결 정보 · 도움말 · 단축키): 모서리 10, 칸 바탕 */
+.st-cell { display: flex; align-items: center; padding: 0 12px; font-size: 12px; }
+.st-cell > svg.shape path { fill: var(--st-inner); stroke: transparent; }
+.st-cell .k { flex: none; color: var(--muted); }
+.st-cell .v { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; user-select: text; }
+.st-cell.h43 { height: 43px; gap: 8px; }
+.st-cell.h43 .k { width: 103px; }
+.st-cell.h36 { height: 36px; }
+.st-cell.dim { opacity: .6; }
+.st-cell.wait > svg.shape path { stroke: var(--accent); }
+.st-cell.wrong > svg.shape path { stroke: var(--st-danger); }
+.st-keys { display: flex; align-items: center; gap: 3px; margin-left: auto; }
+.st-err { font-size: 12px; color: var(--st-danger); text-align: right; line-height: 1.3; }
+
+/* ── 디스플레이 ── */
+.st-themes { display: flex; gap: 10px; }
+.st-tcard { flex: 1; min-width: 0; height: 145px; cursor: pointer; }
+.st-tcard > svg.shape path { fill: var(--st-card); stroke: var(--st-cardline); }
+.st-tcard.on > svg.shape path { fill: var(--st-soft); stroke: var(--accent); }
+.st-tcard .swatch { position: absolute !important; left: 9px; top: 9px; right: 9px; height: 71px; }
+.st-tcard .nm { position: absolute !important; left: 9px; top: 89px; font-size: 14px; font-weight: 550; line-height: 1.3; }
+.st-tcard .sb { position: absolute !important; left: 9px; top: 111px; font-size: 12px; color: var(--muted); line-height: 1.3; }
+.st-r38 { height: 38px; }
+.st-r28 { height: 28px; }
+.st-r24 { height: 24px; }
+.st-use { display: flex; align-items: center; gap: 8px; margin-right: 10px; font-size: 15px; }
+.st-check { width: 17px; height: 17px; display: grid; place-items: center; cursor: pointer; color: #fff; font-size: 12px; font-weight: 700; }
+.st-check > svg.shape path { fill: var(--st-check); stroke: var(--st-checkline); }
+.st-check.on > svg.shape path { fill: var(--accent); stroke: var(--accent); }
+.st-check:not(.on) > b { visibility: hidden; }
+.st-check::after { content: ""; position: absolute; inset: -6px; }
+.st-sky { position: relative; height: 175px; border-radius: 16px; overflow: hidden; }
+.st-sky .orb { position: absolute; width: 29px; height: 29px; border-radius: 50%; overflow: visible; }
+.st-sky .orb i { position: absolute; left: 13px; top: -5px; width: 24px; height: 24px; border-radius: 50%; background: #263857; display: none; }
+.st-sky.night .orb i { display: block; }
+.st-sky .clouds { position: absolute; left: 4%; top: 50%; width: 92%; height: 42%; filter: blur(9px); }
+.st-sky .clouds i { position: absolute; transform: translate(-50%, -50%); border-radius: 999px; }
+.st-sky .gloss { position: absolute; inset: 0; border-radius: 16px; background: linear-gradient(90deg, rgba(255,255,255,.13), rgba(255,255,255,0) 40%, rgba(255,255,255,.11)); }
+.st-ticks { position: relative; height: 16px; font-size: 12px; color: var(--muted); }
+.st-ticks span { position: absolute; top: 0; transform: translateX(-50%); line-height: 16px; }
+.st-ticks span:first-child { transform: none; left: 0; }
+.st-ticks span:last-child { transform: none; left: auto; right: 0; }
+.st-expand { height: 44px; display: flex; align-items: center; justify-content: space-between; padding: 0 12px; font-size: 14px; cursor: pointer; }
+.st-expand > svg.shape path { fill: var(--st-expand); stroke: var(--st-expandline); }
+.st-expand:hover > svg.shape path { stroke: var(--accent); }
+.st-trow { display: flex; flex-direction: column; gap: 6px; }
+.st-r22 { height: 22px; }
+.st-warm { width: 28px; height: 28px; flex: none; }
+.st-warm > svg.shape path { stroke: var(--st-boxline); }
+.st-dotline { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); }
+.st-dotline i { width: 8px; height: 8px; border-radius: 50%; background: var(--st-dot); }
+.st-strip { height: 48px; display: flex; align-items: center; padding: 0 9px 0 14px; font-size: 12px; }
+.st-strip > svg.shape path { fill: var(--st-soft); stroke: var(--accent); }
+.st-strip > span { flex: 1; }
+.st-picker { display: flex; gap: 20px; height: 150px; }
+.st-sv { position: relative; width: 220px; height: 120px; border-radius: 10px; cursor: crosshair; touch-action: none; }
+.st-sv::before, .st-sv::after { content: ""; position: absolute; inset: 0; border-radius: 10px; }
+.st-sv::before { background: linear-gradient(90deg, #fff, rgba(255,255,255,0)); }
+.st-sv::after { background: linear-gradient(rgba(0,0,0,0), #000); }
+.st-sv i, .st-hue i { position: absolute; z-index: 1; border-radius: 50%; box-shadow: inset 0 0 0 2px #fff; }
+.st-sv i { width: 16px; height: 16px; margin: -8px 0 0 -8px; }
+.st-hue { position: relative; width: 220px; height: 14px; margin-top: 12px; border-radius: 7px; cursor: pointer; touch-action: none;
+  background: linear-gradient(90deg, #f00 0%, #ff0 17%, #0f0 33%, #0ff 50%, #00f 67%, #f0f 83%, #f00 100%); }
+.st-hue i { top: -2px; width: 18px; height: 18px; margin-left: -9px; }
+.st-swatch { width: 64px; height: 64px; }
+.st-code { width: 110px; height: 34px; margin-top: 10px; }
+.st-code > svg.shape path { fill: rgba(255,255,255,.8); stroke: rgba(143,170,216,.62); }
+.st-code input { position: absolute !important; inset: 0; border: 0; outline: 0; background: none; padding-left: 10px; font: 13px "IBM Plex Mono", monospace; color: var(--ink); }
+.st-photo { display: flex; gap: 16px; align-items: center; height: 76px; }
+.st-thumb { width: 128px; height: 72px; flex: none; border-radius: 10px; background: var(--st-inner) center / cover no-repeat; box-shadow: inset 0 0 0 1px rgba(130,143,169,.12); }
+.st-photo .info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; font-size: 13px; }
+.st-photo .info > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* ── 개인 설정: 데스크톱 고르는 화면의 모양 (196 × 150, 모서리 14) ── */
+.st-choices { display: flex; gap: 10px; }
+.st-choice { width: 196px; height: 150px; flex: none; cursor: pointer; }
+.st-choice > svg.shape path { fill: var(--st-choice); stroke: var(--st-choiceline); }
+.st-choice.on > svg.shape path { fill: var(--st-soft); stroke: var(--accent); }
+.st-choice .stage { position: absolute !important; left: 9px; top: 9px; width: 178px; height: 104px; overflow: hidden; }
+.st-choice .mini { position: absolute; left: 0; top: 0; width: 78px; height: 44px; border-radius: 5px; overflow: hidden;
+  background: var(--st-mini) center / cover no-repeat; box-shadow: inset 0 0 0 1px var(--st-miniline); transform-origin: 50% 50%; }
+.st-choice .mini b { position: absolute; border-radius: 2px; background: var(--st-panel); box-shadow: 0 0 0 .5px var(--line); }
+.st-choice .cap { position: absolute !important; left: 0; right: 0; top: 120px; text-align: center; font-size: 13px; font-weight: 550; line-height: 1.3; }
+
+/* ── 앱 및 저장 공간 ── */
+.st-tank { width: 210px; height: 210px; flex: none; overflow: hidden; }
+.st-tank > svg.shape path { fill: var(--st-inner); }
+.st-tank canvas { position: absolute !important; inset: 0; width: 100%; height: 100%; }
+.st-tank .used { position: absolute !important; left: 16px; top: 16px; display: flex; flex-direction: column; gap: 4px; }
+.st-tank .used b { font-size: 24px; font-weight: 700; line-height: 1.3; }
+.st-tank .used span { font-size: 13px; color: var(--muted); line-height: 1.3; }
+.st-tank .left { position: absolute !important; left: 16px; bottom: 14px; font-size: 12px; line-height: 1.3; }
+.st-usage { flex: 1; min-width: 0; height: 210px; padding: 16px; display: flex; flex-direction: column; gap: 7px; }
+.st-usage > svg.shape path { fill: var(--st-inner); }
+.st-bar { position: relative; height: 10px; border-radius: 5px; background: rgba(128,136,178,.25); flex: none; }
+.st-bar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 5px; background: var(--accent); transition: width 420ms cubic-bezier(.33,1,.68,1); }
+.st-item { height: 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 12px; flex: none; }
+.st-item span:last-child { color: var(--muted); }
+.st-seg { position: relative; margin: 0 16px 0 auto; width: 176px; height: 34px; padding: 3px; border-radius: 17px; background: var(--st-seg); display: flex; }
+.st-seg > div { width: 85px; height: 28px; border-radius: 14px; display: grid; place-items: center; font-size: 12px; font-weight: 600; color: var(--subtle); cursor: pointer; }
+.st-seg > div.on { background: var(--st-segon); font-weight: 700; color: var(--ink); }
+.st-find { width: 190px; height: 30px; flex: none; }
+.st-find.w170 { width: 170px; }
+.st-find > svg.shape path { fill: var(--st-inner); stroke: var(--line); }
+.st-find.focus > svg.shape path { stroke: var(--accent); }
+.st-find img { position: absolute !important; left: 8px; top: 8px; width: 14px; height: 14px; }
+.st-find input { left: 26px; width: calc(100% - 30px); }
+.st-pkg { height: 50px; display: flex; align-items: center; padding: 0 9px 0 0; flex: none; }
+.st-pkg > svg.shape path { fill: var(--st-inner); }
+.st-pkg > img { width: 20px; height: 20px; margin: 0 14px 0 12px; flex: none; }
+.st-pkg > img.app { width: 22px; height: 22px; margin: 0 12px 0 12px; }
+.st-pkg .txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.st-pkg .txt > div { display: flex; align-items: baseline; gap: 8px; }
+.st-pkg .txt b { font-size: 12px; font-weight: 600; line-height: 1.3; white-space: nowrap; }
+.st-pkg .txt em, .st-pkg .txt span { font-style: normal; font-size: 11px; color: var(--muted); line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.st-pkg .done { margin-right: 7px; font-size: 12px; color: var(--muted); }
+.st-wifi { height: 40px; display: flex; align-items: center; gap: 10px; }
+.st-wifi > img { width: 16px; height: 16px; flex: none; }
+.st-wifi > b { flex: 1; min-width: 0; font-size: 12px; font-weight: 400; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.st-wifi > b.on { font-weight: 650; }
+.st-wifi .st-state { font-size: 12px; color: var(--muted); white-space: nowrap; }
+.st-pass { display: flex; gap: 8px; padding-bottom: 8px; }
+.st-field { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.st-field > div { height: 43px; }
+.st-field > div > svg.shape path { fill: var(--st-inner); stroke: var(--line); }
+.st-field > div.focus > svg.shape path { stroke: var(--accent); }
+.st-field > div.err > svg.shape path { stroke: var(--st-danger); }
+.st-field input { position: absolute !important; inset: 0; border: 0; outline: 0; background: none; padding: 0 12px; font: inherit; font-size: 12px; color: var(--ink); }
+.st-field > span { font-size: 12px; color: var(--st-danger); }
+.st-radio { height: 113px; display: flex; align-items: center; padding: 16px; gap: 12px; }
+.st-radio > img { width: 25px; height: 25px; flex: none; }
+.st-radio .col { width: calc(100% - 141px); display: flex; flex-direction: column; gap: 8px; }
+.st-radio .st-fold { position: absolute !important; right: 160px; top: 50%; transform: translateY(-50%); }
+
+/* ── 시스템 및 정보 · 업데이트 ── */
+.st-brand { display: flex; gap: 3px; font-size: 29px; line-height: 1.3; }
+.st-brand b { font-weight: 700; } .st-brand span { color: var(--muted); }
+.st-lic { padding-right: 6px; }
+.st-help-row .v { font-family: "IBM Plex Mono", monospace; flex: none; width: 62%; }
+.st-help-row .d { margin-left: auto; color: var(--muted); }
+.st-upd { height: 80px; display: flex; justify-content: space-between; padding: 21px 20px 0; }
+.st-kv { display: flex; flex-direction: column; gap: 8px; }
+.st-kv div { display: flex; font-size: 12px; line-height: 1.3; }
+.st-kv span { width: 100px; color: var(--muted); }
+.st-kv b { font-weight: 650; }
+.st-ulist { padding: 10px 20px; }
+.st-ulist > .in { max-height: 360px; overflow: auto; scrollbar-width: thin; }
+.st-ulist > svg.shape path { fill: var(--st-list); stroke: var(--st-boxline); }
+.st-uh { height: 32px; display: flex; align-items: flex-end; padding-bottom: 6px; font-size: 11px; font-weight: 650; color: var(--muted); }
+.st-uh.first { height: 24px; }
+.st-ui { position: relative; height: 44px; border-top: 1px solid var(--st-rule); font-size: 12px; }
+.st-ui .a { position: absolute; left: 0; top: 6px; height: 16px; display: flex; align-items: center; gap: 6px; }
+.st-ui .a b { font-weight: 550; }
+.st-ui .badge { height: 16px; padding: 0 6px; border-radius: 4px; font-size: 10px; font-weight: 650; color: var(--st-danger); line-height: 16px;
+  background: color-mix(in srgb, var(--st-danger) 12%, transparent); }
+.st-ui .ver { position: absolute; right: 0; top: 5px; color: var(--muted); }
+.st-ui .why { position: absolute; left: 0; top: 25px; right: 170px; font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.st-ui .why.full { right: 0; }
+.st-ui .adv { position: absolute; right: 0; top: 25px; font-size: 11px; font-weight: 550; color: var(--st-link); }
+
+/* 설정 위의 작은 창 (설치 · 업데이트): 바탕 #99eef1f8, 판 400, 모서리 16, 안쪽 24 */
+.st-dlg { position: absolute; inset: 0; z-index: 20; display: grid; place-items: center; background: var(--st-dim); }
+.st-dlg-card { width: 400px; padding: 24px; display: flex; flex-direction: column; gap: 8px; }
+.st-dlg-card > svg.shape path { fill: var(--st-panel); stroke: var(--line); }
+.st-dlg-card h3 { font-size: 17px; font-weight: 700; line-height: 1.3; }
+.st-dlg-card p { font-size: 13px; color: var(--muted); line-height: 1.3; }
+.st-dlg-card p.s12 { font-size: 12px; padding-top: 4px; }
+.st-dlg-card .st-cell b { margin-left: auto; font-size: 13px; font-weight: 600; }
+.st-dlg-card .st-cell span { color: var(--muted); }
+.st-prog { height: 8px; border-radius: 4px; background: var(--st-inner); overflow: hidden; }
+.st-prog i { display: block; height: 100%; min-width: 8px; border-radius: 4px; background: var(--accent); transition: width 200ms cubic-bezier(.33,1,.68,1); }
+.st-dlg-btns { display: flex; justify-content: space-between; margin-top: 8px; }
+/* 두 칸 띄어 쓴 글 ("설치할 수 있는 앱  18개", "3.4.0-1  →  3.4.1-1")은 그대로 */
+.st-bt, .st-kv b, .st-ui .ver, .st-pkg .txt em { white-space: pre; }
+.st-ulist > .in { scrollbar-width: none; }
+.st-row > span { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 8px; }

@@ -1,0 +1,39 @@
+/* 파일 미리보기 (apps/ViewerApp.qml), 클라우드 테마. 창 650 × 480.
+   바탕 #fbfcff(panelStrong). 위 줄 42 · #eef3fc, 글리프 22 (왼쪽 10), 이름 12 / 600,
+   "앱으로 보기" UiButton 높이 30 · 모서리 10 · 오른쪽 8. 그림은 여백 14로 맞춤, 글은 고정폭 12 · 여백 20.
+   PDF 판: 아래 14에 떠 있음, 높이 36 · 모서리 12 · #f9fbff · 선 #dce3ef, 사이 10, 글자 12 (‹ › 16). */
+.vz { position: relative; height: 100%; display: flex; flex-direction: column; background: #fbfcff; font-size: 12px; color: var(--ink); }
+.vz-top { flex: none; height: 42px; display: flex; align-items: center; padding: 0 8px 0 10px; background: #eef3fc; }
+.vz-kind { width: 22px; height: 22px; flex: none; }
+.vz-name { flex: 1; min-width: 0; margin: 0 12px 0 10px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vz-apps { flex: none; height: 30px; padding: 0 14px; display: grid; place-items: center; font-weight: 600; cursor: pointer; transition: transform 120ms; }
+.vz-apps:hover > svg.shape path { fill: #f3f6fe; stroke: var(--accent); }
+.vz-apps:active { transform: scale(.96); color: var(--accent); }
+.vz-apps:active > svg.shape path { fill: rgba(60,86,221,.12); stroke: transparent; }
+.vz-body { position: relative; flex: 1; min-height: 0; overflow: hidden; }
+
+/* 그림 */
+.vz-pic { position: absolute; inset: 14px; overflow: hidden; touch-action: none; }
+.vz-pic img { width: 100%; height: 100%; object-fit: contain; transform-origin: 50% 50%; }
+.vz-pic.zoomed { cursor: grab; }
+.vz-pic.grab { cursor: grabbing; }
+
+/* 글 */
+.vz-text { position: absolute; inset: 0; margin: 0; padding: 20px; overflow: auto; white-space: pre-wrap; word-wrap: break-word;
+  font-family: "IBM Plex Mono", "IBM Plex Sans KR", monospace; font-size: 12px; line-height: 1.45; color: var(--ink); user-select: text; scrollbar-width: thin; }
+
+/* PDF */
+.vz-pdf { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #fbfcff; }
+.vz-panel { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); height: 36px; padding: 0 16px; display: flex; align-items: center; gap: 10px;
+  color: var(--subtle); white-space: nowrap; }
+.vz-panel .k { font-weight: 500; cursor: pointer; padding: 6px; margin: -6px; }
+.vz-panel .k.big { font-size: 16px; }
+.vz-panel i { width: 10px; }
+
+/* "앱으로 보기" 메뉴 (TintMenu, 폭 230) */
+.vz-layer { position: absolute; inset: 0; pointer-events: none; z-index: 5; }
+.vz-layer > * { pointer-events: auto; }
+.vz-catch { position: absolute; inset: 0; }
+.vz-menu { position: absolute; width: 230px; padding: 8px; }
+.vz-mrow { height: 43px; display: flex; align-items: center; padding-left: 10px; font-weight: 600; }
+.vz-mrow.off > span { opacity: .45; }

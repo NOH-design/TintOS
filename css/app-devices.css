@@ -1,0 +1,24 @@
+/* 앱 · 장치 관리자 (DevicesApp.qml). 바탕 #fbfcff, 두 카드 #a8ffffff · 테두리 #e6eaf3 · 모서리 16,
+   왼쪽 폭 270 (고리 150, 반지름 60, 굵기 16), 오른쪽은 남은 폭. 장치 줄 74 · 모서리 12 · 바탕 inner, 제목 줄 26. */
+.dv { position: relative; height: 100%; background: #fbfcff; display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 12px; padding: 16px 18px; }
+.dv-sum, .dv-main { min-height: 0; }
+.dv-ring { position: absolute !important; left: 60px; top: 34px; width: 150px; height: 150px; }
+.dv-count { position: absolute !important; left: 22px; right: 22px; top: 208px; display: flex; flex-direction: column; gap: 6px; }
+.dv-count > div { display: flex; align-items: baseline; gap: 6px; }
+.dv-count b { font-size: 30px; font-weight: 800; line-height: 1.2; }
+.dv-count small { font-size: 16px; color: var(--muted); }
+.dv-count > span { font-size: 13px; font-weight: 600; }
+.dv-count > span.bad { color: #ae718d; }
+
+.dv-main h3 { position: absolute; left: 20px; top: 18px; font-size: 16px; font-weight: 700; line-height: 1.3; }
+.dv-scroll { position: absolute !important; left: 14px; right: 14px; top: 52px; bottom: 14px; overflow-y: auto; overflow-x: hidden; }
+.dv-list { display: flex; flex-direction: column; gap: 8px; }
+.dv-head { flex: none; height: 26px; display: flex; align-items: flex-end; padding: 0 0 2px 6px; font-size: 12px; font-weight: 700; color: var(--muted); white-space: pre; }
+.dv-head.bad { color: #ae718d; }
+.dv-row { flex: none; height: 74px; display: flex; align-items: center; justify-content: space-between; padding: 0 14px; }
+.dv-text { width: calc(100% - 110px); display: flex; flex-direction: column; gap: 3px; }
+.dv-text > * { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dv-text b { font-size: 13px; font-weight: 650; }
+.dv-text span { font-size: 12px; color: var(--muted); }
+.dv-state { font-size: 12px; font-weight: 650; color: var(--muted); }
+.dv-row.bad .dv-state { color: #ae718d; }

@@ -1,6 +1,10 @@
 // 앱 창 단위 (components/WindowFrame.qml). 상단바 아이콘(data-app)을 누르면 그 창이 그 아이콘에서 커지며 열림.
 // 제목줄을 끌어 옮김, 두 번 누르면 최대화, ─ 최소화(상단바로), □ 최대화, × 닫기. 열린 창은 상단바 아이콘에 파란 줄.
-// 창 안은 Win.register(키, {ko, en, icon, render})로 따로 넣음 (js/app-*.js).
+// 창 안은 Win.register(키, {ko, en, icon, render, size?, mount?})로 따로 넣음 (js/app-*.js).
+//   size: [폭, 높이] — 그 앱 창의 기본 크기(QML 값). 없으면 960 × 640. 화면보다 크면 줄임.
+//   mount(body, ctx): 창 안을 그린 뒤 부름 — 단추 잇기 · 타이머 등. ctx = {key, arg, win, body, close(), open(key, arg)}.
+//     정리할 것이 있으면 함수를 돌려줌(창을 닫거나 언어를 바꿔 다시 그리기 전에 부름).
+//   Win.open(키, arg): arg는 그 창에 넘길 것(예: 뷰어에 열 파일). 이미 열린 창이면 arg로 다시 그림.
 (function () {
   var base = new URL("../", document.currentScript.src).href;
   var icon = function (name) { return base + "icons/" + name + ".svg"; };
@@ -20,7 +24,8 @@
   // 창의 자리: 상단바 아래 가운데, 화면에 맞게 (최대 960 × 640)
   function place(w) {
     if (w.max) { Object.assign(w.el.style, { left: "0px", top: "62px", width: innerWidth + "px", height: (innerHeight - 62) + "px" }); return; }
-    var W = Math.min(960, innerWidth - 80), H = Math.min(640, innerHeight - 62 - 40);
+    var s = apps[w.key].size || [960, 640];
+    var W = Math.min(s[0], innerWidth - 80), H = Math.min(s[1], innerHeight - 62 - 40);
     if (w.x === undefined) { w.x = Math.round((innerWidth - W) / 2); w.y = 62 + Math.round((innerHeight - 62 - H) / 2); }
     Object.assign(w.el.style, { left: w.x + "px", top: w.y + "px", width: W + "px", height: H + "px" });
   }
@@ -32,13 +37,17 @@
     clip.style.clipPath = w.max ? "none" : "path('" + window.Squircle.shapePath(el.offsetWidth, el.offsetHeight, 16, 0, 0.6) + "')";
     el.querySelectorAll(".sq[data-r]").forEach(window.Squircle.draw);
   }
+  function cleanup(w) { if (typeof w.cleanup === "function") { try { w.cleanup(); } catch (e) {} } w.cleanup = null; }
   function fill(key) {
-    var w = wins[key], a = apps[key];
+    var w = wins[key], a = apps[key], body = w.el.querySelector(".win-body");
+    cleanup(w);
     w.el.querySelector(".win-name").textContent = Lang.t(a.ko, a.en);
-    w.el.querySelector(".win-body").innerHTML = a.render(Lang.get() === "ko");
+    body.innerHTML = a.render(Lang.get() === "ko", w.arg);
     Lang.apply(w.el);
     setTab(w);
     shape(w);
+    if (a.mount) w.cleanup = a.mount(body, { key: key, arg: w.arg, win: w.el, body: body,
+      close: function () { hide(key, true); }, open: function (k, arg) { open(k, arg); } });
   }
   // 창 안의 탭 (설정 › 저장 공간의 드라이브 탭과 같은 단추: 높이 30, 모서리 10, 고른 것은 강조색)
   var TAB_ON = ["#3c56dd", "transparent"], TAB_OFF = ["#eef3fc", "#dce3ef"];
@@ -55,15 +64,18 @@
   }
   // 상단바 아이콘 → 창 (그 아이콘의 가운데에서 작게 시작)
   function fromIcon(w, key) {
-    var b = barIcon(key), r = b ? b.getBoundingClientRect() : { left: innerWidth / 2, top: 0, width: 0, height: 0 };
+    // 상단바 아이콘 → 바탕화면 아이콘 → 화면 위 가운데
+    var b = barIcon(key) || document.querySelector('#icons .cell[data-app="' + key + '"]');
+    var r = b ? b.getBoundingClientRect() : { left: innerWidth / 2, top: 0, width: 0, height: 0 };
     var x = parseFloat(w.el.style.left), y = parseFloat(w.el.style.top), ww = w.el.offsetWidth, hh = w.el.offsetHeight;
     var dx = r.left + r.width / 2 - (x + ww / 2), dy = r.top + r.height / 2 - (y + hh / 2);
     return "translate(" + dx + "px," + dy + "px) scale(.12)";
   }
   function focus(key) { var w = wins[key]; if (w) { w.el.style.zIndex = ++zTop; marks(); } }
-  function open(key) {
+  function open(key, arg) {
+    if (!apps[key]) return;
     var w = wins[key];
-    if (w && w.shown) { focus(key); return; }
+    if (w && w.shown) { if (arg !== undefined) { w.arg = arg; fill(key); } focus(key); return; }
     if (!w) {
       var a = apps[key], el = document.createElement("div");
       el.className = "win sq";
@@ -77,13 +89,15 @@
           '<div class="win-btn sq close" data-r="10" data-fill="rgba(255,255,255,.66)" data-stroke="rgba(255,255,255,.48)" data-ko-title="닫기" data-en-title="Close"><img src="' + icon("x-grey") + '" alt=""></div>' +
         '</div></div><div class="win-body"></div></div>';
       document.body.appendChild(el);
-      w = wins[key] = { el: el, shown: false, max: false };
+      w = wins[key] = { el: el, key: key, shown: false, max: false };
       bind(key);
     }
+    if (arg !== undefined) w.arg = arg;
     w.shown = true;
     w.el.style.display = "";
     place(w);
-    fill(key);
+    // 최소화했다 다시 열면 그대로(앱 안의 상태 유지), 처음 열 때나 새 arg가 오면 다시 그림
+    if (!w.filled || arg !== undefined) { fill(key); w.filled = true; } else shape(w);
     w.el.style.zIndex = ++zTop;
     // 아이콘에서 나오는 움직임
     w.el.style.transition = "none";
@@ -101,12 +115,12 @@
     w.el.classList.add("closing"); w.el.style.transform = fromIcon(w, key);
     setTimeout(function () {
       w.el.classList.remove("closing"); w.el.style.transform = "";
-      if (remove) { w.el.remove(); delete wins[key]; } else w.el.style.display = "none";
+      if (remove) { cleanup(w); w.el.remove(); delete wins[key]; } else w.el.style.display = "none";
       marks();
     }, 190);
     marks();
   }
-  function toggleMax(key) { var w = wins[key]; w.max = !w.max; w.el.classList.toggle("max", w.max); w.el.querySelector(".max img").src = icon(w.max ? "restore-grey" : "max-grey"); place(w); shape(w); }
+  function toggleMax(key) { var w = wins[key]; w.max = !w.max; w.el.classList.toggle("max", w.max); w.el.querySelector(".win-btn.max img").src = icon(w.max ? "restore-grey" : "max-grey"); place(w); shape(w); }
   function bind(key) {
     var w = wins[key], el = w.el, title = el.querySelector(".win-title");
     el.addEventListener("pointerdown", function () { focus(key); });

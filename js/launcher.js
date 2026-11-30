@@ -76,11 +76,12 @@
       : Lang.t("이 앱에서 최근 사용한 항목이 없습니다.", "Nothing opened in this app yet.");
     pane.querySelector(".l-open span").textContent = e.page ? Lang.t("PDF 열기", "Open PDF") : Lang.t("앱 열기", "Open app");
   }
-  // 열기: 즐겨찾기는 PDF를 그 쪽에서 새 탭으로, 앱은 (이 사이트에는 앱이 없으니) 닫기만
+  // 열기: 즐겨찾기는 PDF를 그 쪽에서 새 탭으로, 앱은 그 앱의 창(js/app-*.js)으로
   function launch(key) {
     var e = entry(key);
     if (e && e.page) window.open(PDF + "#page=" + e.page, "_blank", "noopener");
     open(false);
+    if (e && !e.page && window.Win && Win.has(key)) Win.open(key);
   }
   function select(key) {
     selected = key;

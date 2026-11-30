@@ -267,6 +267,7 @@
   // ── 누르기 ─────────────────────────────────────────────────────
   function onClick(e) {
     var t = e.target, el;
+    if (t.closest(".t-open") && window.Win && Win.has("tasks")) { Win.open("tasks"); return; }  // 작업 관리자 위젯의 ∨ → 작업 관리자 앱
     if ((el = t.closest(".nav"))) { S.offset += el.classList.contains("prev") ? -1 : 1; render(); return; }
     if ((el = t.closest(".day.pick"))) { S.day = el.dataset.key; S.adding = false; render(); return; }
     if ((el = t.closest(".todo .off"))) { var i = +el.parentNode.dataset.i; S.todos[S.day].splice(i, 1); if (!S.todos[S.day].length) delete S.todos[S.day]; saveTodos(); render(); return; }

@@ -1,6 +1,6 @@
 /* 첫 화면 (언어 고르기). 바탕: 클라우드 · 샌드의 바탕화면 색이 섞인 판 위에 큰 빛 덩어리 넷이
    20 ~ 40초에 한 번씩 아주 조금 오감 — 너울처럼, 멀미 나지 않게. "움직임 줄이기"면 멈춤. */
-#gate { position: fixed; inset: 0; z-index: 900; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 34px;
+#gate { position: fixed; inset: 0; z-index: 5100; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 34px;
   background: linear-gradient(120deg, #F4F6FA 0%, #E7EDF6 30%, #F3EDFA 50%, #F5EBDF 75%, #F8F2E8 100%);
   transition: opacity 400ms cubic-bezier(.4,0,1,1), transform 400ms cubic-bezier(.4,0,1,1); }
 #gate.leave { opacity: 0; transform: scale(1.015); pointer-events: none; }
@@ -44,3 +44,4 @@
 .g-start:hover > span, .g-start:focus-visible > span, .g-start:active > span { color: #fff; }
 .g-start:active { transform: scale(.98); }
 .g-start:focus { outline: none; }
+#gate[hidden] { display: none; }

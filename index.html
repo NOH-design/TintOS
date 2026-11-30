@@ -8,6 +8,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@300..700&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
 <!-- 단위: 공통 · 상단바 · 바탕화면 아이콘 · 위젯. 단위 하나만 보려면 units/ 안의 페이지 -->
+<!-- 고른 테마(설정 › 배경 및 테마)를 그리기 전에 먼저: 깜빡임 막기 -->
+<script>try{var t=localStorage.getItem("tintos-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/topbar.css">
 <link rel="stylesheet" href="css/icons.css">
@@ -15,7 +17,20 @@
 <link rel="stylesheet" href="css/control.css">
 <link rel="stylesheet" href="css/window.css">
 <link rel="stylesheet" href="css/launcher.css">
+<!-- 자체 앱 11개 (웹 시연판) -->
+<link rel="stylesheet" href="css/app-calculator.css">
+<link rel="stylesheet" href="css/app-notes.css">
+<link rel="stylesheet" href="css/app-terminal.css">
+<link rel="stylesheet" href="css/app-settings.css">
+<link rel="stylesheet" href="css/app-files.css">
+<link rel="stylesheet" href="css/app-viewer.css">
+<link rel="stylesheet" href="css/app-gallery.css">
+<link rel="stylesheet" href="css/app-tasks.css">
+<link rel="stylesheet" href="css/app-devices.css">
+<link rel="stylesheet" href="css/app-bench.css">
+<link rel="stylesheet" href="css/app-shot.css">
 <link rel="stylesheet" href="css/gate.css">
+<link rel="stylesheet" href="css/home.css">
 </head>
 <body>
 <div id="wall"></div>
@@ -33,7 +48,19 @@
 <script src="js/app-squircle.js"></script>
 <script src="js/app-color.js"></script>
 <script src="js/app-theme.js"></script>
+<script src="js/app-calculator.js"></script>
+<script src="js/app-notes.js"></script>
+<script src="js/app-terminal.js"></script>
+<script src="js/app-settings.js"></script>
+<script src="js/app-files.js"></script>
+<script src="js/app-viewer.js"></script>
+<script src="js/app-gallery.js"></script>
+<script src="js/app-tasks.js"></script>
+<script src="js/app-devices.js"></script>
+<script src="js/app-bench.js"></script>
+<script src="js/app-shot.js"></script>
 <script src="js/gate.js"></script>
+<script src="js/home.js"></script>
 <!-- 스퀴클은 단위들이 칸을 넣은 뒤에 그림: 마지막에 -->
 <script src="js/squircle.js"></script>
 <script>document.addEventListener("DOMContentLoaded", function () { Lang.apply(document.getElementById("build")); });</script>

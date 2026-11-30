@@ -1,0 +1,49 @@
+/* 미드나잇 테마: 바탕화면 단위(상단바 · 위젯 · Tint Control · 시작메뉴 · 바탕화면 아이콘)의 밤 색.
+   값은 Main.qml과 scenetheme.h의 "Scene.dark ? 밤 : 낮" 쪽 그대로. 칸의 낮 색(data-fill)을 보고 같은 자리의 밤 색으로 바꿈.
+   (토큰 --ink · --muted 등은 css/app-settings.css가 바꿈) */
+
+/* 상단바: 양 끝이 진한 남색 유리 (#cc26344e …) */
+:root[data-theme="midnight"] #bar {
+  background: linear-gradient(90deg, rgba(38,52,78,.80) 0%, rgba(38,52,78,.42) 23%, rgba(38,52,78,.059) 47%,
+              rgba(38,52,78,.051) 63%, rgba(38,52,78,.36) 84%, rgba(38,52,78,.72) 100%); }
+:root[data-theme="midnight"] #bar::after {
+  background: linear-gradient(90deg, rgba(181,196,224,.16) 0%, rgba(181,196,224,.05) 25%, transparent 43%, transparent 68%, rgba(181,196,224,.16) 100%); }
+:root[data-theme="midnight"] #bar svg.ico { stroke: #dfe6f5; }
+:root[data-theme="midnight"] .bar-icon:hover > svg.shape path { fill: rgba(255,255,255,.12); stroke: rgba(255,255,255,.2); }
+
+/* 회색 아이콘(-grey)은 밤에 흰 아이콘(-white)처럼 */
+:root[data-theme="midnight"] :is(#bar, #control, #launcher, #widgets, #widget-picker, #icons) img[src*="-grey"] { filter: brightness(0) invert(.93); }
+
+/* 위젯 카드 #cc2b344e, 테두리 #33ffffff · 위젯 추가 #662b344e */
+:root[data-theme="midnight"] .sq[data-fill="rgba(244,247,253,.78)"] > svg.shape path { fill: rgba(43,52,78,.8); stroke: rgba(255,255,255,.2); }
+:root[data-theme="midnight"] .add-widget > svg.shape path { fill: rgba(43,52,78,.4); stroke: rgba(255,255,255,.2); }
+:root[data-theme="midnight"] .add-widget:hover > svg.shape path { fill: rgba(43,52,78,.8); }
+
+/* 판: 시작메뉴 · Tint Control #2b344e, 메뉴 · 고르기 판 #2d3b56 + 선 #62728e */
+:root[data-theme="midnight"] #launcher > svg.l-shape { fill: #2b344e; }
+:root[data-theme="midnight"] .sq[data-fill="#fbfcff"] > svg.shape path { fill: #2b344e; stroke: rgba(255,255,255,.2); }
+:root[data-theme="midnight"] .sq[data-fill="#f9fbff"] > svg.shape path { fill: #2d3b56; stroke: #62728e; }
+
+/* 유리 칸: 흰 66% → #3d3a4664, 빠른 제어 판 #f9fafb → #4d3a4664, 칸 · 단추 흰 80% → #4d3a4664 */
+:root[data-theme="midnight"] .sq[data-fill="rgba(255,255,255,.66)"] > svg.shape path { fill: rgba(58,70,100,.24); stroke: rgba(255,255,255,.15); }
+:root[data-theme="midnight"] .sq[data-fill="#f9fafb"] > svg.shape path { fill: rgba(58,70,100,.3); stroke: rgba(255,255,255,.15); }
+:root[data-theme="midnight"] .sq[data-fill="rgba(255,255,255,.8)"] > svg.shape path { fill: rgba(58,70,100,.3); stroke: rgba(255,255,255,.2); }
+:root[data-theme="midnight"] .sq[data-fill="rgba(255,255,255,.66)"]:not(.win-btn) { color: var(--ink); }
+
+/* 빠른 제어 칸: 꺼짐 #263a4664 + 선 #18ffffff, 올리면 #33ffffff (켜짐 .on은 강조색 그대로) */
+:root[data-theme="midnight"] .tile:not(.on) > svg.shape path { fill: rgba(58,70,100,.15); stroke: rgba(255,255,255,.094); }
+:root[data-theme="midnight"] .tile:not(.on):hover > svg.shape path { fill: rgba(255,255,255,.2); }
+
+/* 아이콘 판 #33dfe8fa */
+:root[data-theme="midnight"] .sq[data-fill="rgba(223,232,250,.6)"] > svg.shape path { fill: rgba(223,232,250,.2); }
+
+/* 시작메뉴 줄: 고른 줄 #52627fa8, 올리면 #26ffffff · 미리보기 머리 */
+:root[data-theme="midnight"] .l-row:hover > svg.shape path { fill: rgba(255,255,255,.15); stroke: transparent; }
+:root[data-theme="midnight"] .l-row.sel > svg.shape path { fill: rgba(98,127,168,.32); stroke: rgba(143,170,216,.4); }
+:root[data-theme="midnight"] .l-fav:hover > svg.shape path { fill: rgba(255,255,255,.15); }
+:root[data-theme="midnight"] .l-hero { background: linear-gradient(90deg, rgba(70,88,117,.3), rgba(70,88,117,.2)); border-color: rgba(255,255,255,.2); }
+:root[data-theme="midnight"] .l-search input { color: var(--ink); }
+
+
+/* 알림 · 목록 안 흰 칸 */
+:root[data-theme="midnight"] .notice > svg.shape path { fill: rgba(255,255,255,.06); }

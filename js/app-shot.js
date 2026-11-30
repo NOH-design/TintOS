@@ -1,6 +1,6 @@
 // 앱 · 편집 (qml-shell/qml/apps/ShotApp.qml, 예전 이름 "스크린샷 편집"): 위 줄 하나에 도구 여덟
 // (자르기 · 회전 · 밝기·대비 · 펜 · 도형 · 글자 · 가리기 · 모자이크), 오른쪽 끝에 저장 · 복사. 아래는 그림.
-// 예시 그림 한 장(img/window-cloud.webp)을 엶. 도구는 모두 캔버스에서 동작:
+// 예시 그림 한 장(img/window-cloud.webp)을 엶 — 갤러리의 편집에서 오면 그 그림. 도구는 모두 캔버스에서 동작:
 //   자르기 = 남길 곳을 끌어 고름(나머지는 어둡게, 저장할 때 잘림), 회전 = 시계 방향 90°(그린 것도 같이 돎),
 //   밝기·대비 = 도구 아래 작은 판의 슬라이더 둘, 펜 = 도구 아래 판의 색 여섯 · 굵기 셋, 도형 · 가리기 · 모자이크 = 끌어서 네모,
 //   글자 = 누른 자리에 입력(Enter로 둠, Esc로 버림).
@@ -23,12 +23,16 @@
   function clearEdits() { E = { crop: null, strokes: [], strokeStyles: [], boxes: [], shapes: [], texts: [], mosaics: [], turns: 0, brightness: 0, contrast: 0 }; }
   clearEdits();
   function snapshot() { S.undo.push(JSON.stringify(E)); if (S.undo.length > 100) S.undo.shift(); }
-  // 예시 그림
-  (function () {
+  // 그림 열기: 처음엔 예시 그림, 갤러리 등에서 넘겨받은 그림이 있으면 그것 (Win.open("shot", {src}))
+  S.src = "";
+  function load(src) {
+    if (!src || src === S.src) return;
+    S.src = src; S.ready = false; clearEdits(); S.undo = [];
     var img = new Image();
-    img.onload = function () { S.picture = img; S.ready = true; if (S.repaint) S.repaint(); };
-    img.src = base + "img/window-cloud.webp";
-  })();
+    img.onload = function () { if (S.src !== src) return; S.picture = img; S.ready = true; if (S.repaint) S.repaint(); };
+    img.src = src;
+  }
+  load(base + "img/window-cloud.webp");
 
   // ── 그리기 ───────────────────────────────────────────────────────────
   function naturalSize() {
@@ -125,6 +129,7 @@
   }
 
   function mount(body, ctx) {
+    if (ctx.arg && ctx.arg.src) load(new URL(ctx.arg.src, location.href).href);
     var root = body.querySelector(".sh"), area = root.querySelector(".sh-area"), stage = root.querySelector(".sh-stage"),
       view = root.querySelector(".sh-view"), field = root.querySelector(".sh-text"), pen = root.querySelector(".sh-pen"), light = root.querySelector(".sh-light");
     var layerCache = null, layerKey = "", sw = 0, shh = 0;
@@ -142,7 +147,7 @@
     function paint() {
       if (!S.ready || !layout()) return;
       var dpr = window.devicePixelRatio || 1, W = Math.round(sw * dpr), H = Math.round(shh * dpr);
-      var key = [W, H, E.turns, E.brightness, E.contrast, S.picture.width].join(",");
+      var key = [W, H, E.turns, E.brightness, E.contrast, S.picture.width, S.src].join(",");
       if (key !== layerKey) { layerCache = baseLayer(W, H); layerKey = key; }
       if (view.width !== W || view.height !== H) { view.width = W; view.height = H; }
       var c = view.getContext("2d");

@@ -72,9 +72,17 @@
   function shown(v) { return v === null || v === undefined ? T("기록 없음", "Not recorded") : Array.isArray(v) ? T(v[0], v[1]) : v === true ? T("예", "Yes") : v === false ? T("아니오", "No") : String(v); }
 
   function cardsHTML() {
-    var cards = [[T("기능 테스트", "Tests passed"), S.summary ? S.summary.pass + "/" + S.results.length : "--/--"],
+    // 첫 카드 (NOH가 고른 안 A, 2026-11-30): 기록 그대로 — TempleBench 1.0.1의 7/7(앱 여는 시간 줄은 그 뒤에 생겨 세지 않음),
+    // CPU 칸은 '기록 없음'. (안 B: 8/8 + '첫 프레임 0.2 ms'는 window.BENCH_LOOK = "B"로만 볼 수 있게 남김)
+    var look = window.BENCH_LOOK || "A";
+    var counted = look === "A" ? S.results.filter(function (x) { return x.key !== "app_launch"; }) : S.results;
+    var passed = counted.filter(function (x) { return x.r.status === "pass"; }).length;
+    var third = look === "B" ? [T("첫 프레임", "First frame"), number(metric("compositor", "command_to_first_frame_p50_ms"), 1) + " ms"]
+      : look === "A" ? [T("CPU 사용량", "CPU use"), T("기록 없음", "Not recorded")]
+      : [T("CPU 사용량", "CPU use"), number(metric("cpu_gpu", "system_cpu_percent"), 1) + " %"];
+    var cards = [[T("기능 테스트", "Tests passed"), S.summary ? (look === "A" ? passed + "/" + counted.length : S.summary.pass + "/" + S.results.length) : "--/--"],
       [T("프레임 p99", "Frame p99"), number(metric("compositor", "frame_p99_ms"), 2) + " ms"],
-      [T("CPU 사용량", "CPU use"), number(metric("cpu_gpu", "system_cpu_percent"), 1) + " %"],
+      third,
       [T("앱 여는 시간", "App open time"), number(metric("app_launch", "builtin_prepared_ms"), 1) + " ms"]];
     return cards.map(function (c) {
       return '<div class="bn-card sq" data-r="14" data-fill="rgba(255,255,255,.66)" data-stroke="#e6eaf3"><span>' + esc(c[0]) + "</span><b>" + esc(c[1]) + "</b></div>";

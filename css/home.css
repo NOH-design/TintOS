@@ -35,11 +35,14 @@
 
 /* 오른쪽: 위 한|A, 아래 탭 판 */
 .h-side { position: relative; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
-.h-lang { position: relative; align-self: flex-end; height: 32px; display: grid; grid-template-columns: 40px 40px; }
-.h-lang button { position: relative; border: 0; background: none; cursor: pointer; font-family: "IBM Plex Sans KR", "Space Grotesk", sans-serif;
-  font-size: 14px; font-weight: 650; color: var(--muted); }
-.h-lang button + button::before { content: ""; position: absolute; left: 0; top: 8px; bottom: 8px; width: 1px; background: rgba(123,137,170,.35); }
-.h-lang button[aria-checked="true"] { color: var(--accent); }
+/* 한 | A — 언어 고르기(#3)의 알약 판을 작게: 판 스퀴클 12, 안쪽 3 px, 고른 칸에 흰 알약(250 ms 열기 곡선) */
+.h-lang { position: relative; align-self: flex-end; width: 96px; height: 36px; padding: 3px; box-sizing: border-box; display: grid; grid-template-columns: 1fr 1fr; }
+.h-knob { position: absolute; z-index: 1; top: 3px; bottom: 3px; left: 3px; width: calc(50% - 3px); border-radius: 999px;
+  background: #fff; box-shadow: 0 3px 10px rgba(36,61,110,.12), 0 0 0 1px rgba(143,170,216,.35); transition: transform 250ms cubic-bezier(0,0,.2,1); }
+.h-lang[data-at="en"] .h-knob { transform: translateX(100%); }
+.h-lang button { position: relative; z-index: 2; border: 0; background: none; cursor: pointer; border-radius: 999px;
+  font-family: "IBM Plex Sans KR", "Space Grotesk", sans-serif; font-size: 14px; font-weight: 650; color: var(--muted); transition: color 180ms ease; }
+.h-lang button[aria-checked="true"] { color: var(--ink); }
 .h-lang button:hover { color: var(--ink); }
 .h-panel { position: relative; flex: 1; min-height: 480px; display: flex; flex-direction: column; }
 .h-panel > :where(nav, .h-body) { position: relative; z-index: 1; }
@@ -90,11 +93,14 @@
 .h-thumb:hover img { transform: translateY(-2px); }
 .h-thumb span { display: block; margin-top: 7px; font-size: 12.5px; color: var(--muted); }
 
-/* 정보 탭: 왼쪽 회색 이름, 오른쪽 값 */
-.h-info { margin: 4px 10px; }
-.h-info > div { display: grid; grid-template-columns: 120px 1fr; gap: 12px; padding: 14px 0; border-bottom: 1px solid rgba(123,137,170,.18); }
-.h-info dt { font-size: 13px; color: var(--muted); }
-.h-info dd { margin: 0; font-size: 14.5px; font-weight: 600; color: var(--ink); }
+/* 정보 탭: 번호 붙은 묶음 다섯, 묶음 사이는 아주 옅은 가로 줄로 나눔 (NOH: "내용을 나눌 때 미약하게") */
+.h-info { padding: 0 12px 12px; display: flex; flex-direction: column; }
+.h-info section { padding: 18px 0; }
+.h-info section + section { border-top: 1px solid rgba(123,137,170,.13); }
+.h-info h3 { margin: 0 0 8px; display: flex; gap: 6px; font-size: 15px; font-weight: 700; color: var(--ink); }
+.h-info h3 span { font-family: "Space Grotesk", sans-serif; font-weight: 600; color: var(--accent); }
+.h-info ul { margin: 0; padding: 0 0 0 20px; list-style: none; display: flex; flex-direction: column; gap: 4px; }
+.h-info li { font-size: 13.5px; line-height: 1.55; color: var(--subtle); }
 .h-info a { color: var(--accent); text-decoration: none; }
 .h-info a:hover { text-decoration: underline; }
 
@@ -126,3 +132,26 @@
 
 /* 하얀 판 위: 문서 칸은 경계 없음(바탕 · 테두리 · 탭 밑 줄 없이). '웹에서 써 보기' 칸만 경계를 남김 — 바탕 없이 아주 얇은 선(0.5 px, 스퀴클 28) */
 .h-try, .h-panel { background: none; border: 0; }
+
+/* 탭 줄 (NOH가 고른 안 1): 강조색 한 줄 위에 고른 탭의 굵은 바(3 px), 올리면 칸이 옅게 채워짐 */
+.h-tabs[data-look] { gap: 6px; padding: 18px 26px 0; box-shadow: inset 0 -1px 0 rgba(60,86,221,.55); }
+.h-tabs[data-look] button { padding: 9px 12px 12px; border-radius: 10px 10px 0 0; transition: color 180ms ease, background-color 180ms ease; }
+.h-tabs[data-look] button::after { left: 8px; right: 8px; bottom: 0; height: 3px; border-radius: 2px 2px 0 0; }
+.h-tabs[data-look] button:hover { background: #f3f6fd; }
+
+/* 줄 맨 오른쪽: 나온 날짜 (준비 중은 '미정'). 흐린 줄에서도 날짜는 그대로 읽히게 */
+.h-date { flex: none; margin-left: 12px; font-family: "Space Grotesk", sans-serif; font-size: 13px; font-weight: 500; color: var(--muted); }
+
+
+/* 문서 · 그림 한 장은 판 안에 통째로 (넓은 화면: 높이에 맞춰 줄임, 스크롤 없음) */
+@media (min-width: 901px) {
+  .h-doc, .h-shot { position: relative; overflow: hidden; }
+  .h-doc img { position: absolute; inset: 0; margin: auto; width: auto; height: auto; max-width: 100%; max-height: 100%; }
+  .h-shot { justify-content: center; }
+  .h-shot img { width: auto; max-width: 100%; max-height: calc(100% - 32px); }
+}
+
+/* 화면 탭 (넓은 화면): 세 칸 × 두 줄 — 판 폭을 셋으로 나눠 그림 크기를 정하므로 기본 배율(100%)에서 판 안에 다 들어감 */
+@media (min-width: 901px) {
+  .h-grid { flex: 1; min-height: 0; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto auto; align-content: start; gap: 22px 14px; }
+}

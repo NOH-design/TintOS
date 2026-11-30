@@ -4,7 +4,7 @@ A desktop for Arch Linux.
 
 ![TintOS desktop, Cloud theme](img/desk-cloud.webp)
 
-- Site: https://noh-design.github.io/TintOS/
+- Site: https://tintos.kr
 - Portfolio (PDF): [tintos-portfolio.pdf](pdf/tintos-portfolio.pdf)
 
 ## Look

@@ -1,0 +1,84 @@
+/* v2 예시 판 — js/home-v2-ex.js가 끼워 넣은 것의 모양. home.css · home-v2.css 위에 얹음. */
+
+/* ① · ② 첫 화면: 이름 → 문장 → 단추 → 큰 그림(첫 화면 아래로 걸침) */
+#home.ex .v-hero { height: auto; min-height: 0; justify-content: flex-start; gap: 0; padding: calc(64px + 15vh) 0 0; }
+#home.ex .v-hero .h-down { display: none; }
+.x-lead { word-break: keep-all; max-width: 600px; margin: 22px 24px 0; text-align: center; font-size: 19px; line-height: 1.6; color: var(--h-text2); }
+#home.ex .v-actions { margin-top: 34px; }
+.x-hero-pic { width: min(1120px, calc(100% - 48px)); margin: 64px auto 0; position: relative; z-index: 2; }
+.x-hero-pic .x-shot { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+/* 흰 바탕이 큰 그림의 아래쪽 40% 뒤로 들어오게 — 그림 높이(16:9)로 잼 */
+#home.ex .v-page { --ov: calc(min(1120px, 100vw - 48px) * 0.5625 * 0.4); margin-top: calc(-1 * var(--ov)); padding-top: var(--ov); }
+/* 그림과 첫 기능 섹션(진한 띠) 사이에 흰 여백 */
+#home.ex .x-feats { padding-top: 112px; }
+
+/* 그림 공통: 둥근 판 + 옅은 그림자 (v1 화면 탭의 그림과 같은 결) */
+.x-shot { border-radius: 14px; box-shadow: 0 24px 60px rgba(36,61,110,.16), 0 0 0 1px rgba(143,170,216,.28); background: #fff; }
+
+/* ③ 기능 섹션: 글 · 그림 좌우로 번갈아 */
+.x-feat { padding: 112px 0; }
+.x-feat + .x-feat { padding-top: 24px; }
+.x-feat-in { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 64px; align-items: center; }
+/* 뒤집힌 줄은 그림 칸이 왼쪽 — 그림 칸이 늘 넓은 쪽(7) */
+.x-feat.flip .x-feat-in { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+.x-feat.flip .x-txt { order: 2; }
+.x-h2 { word-break: keep-all; margin: 0 0 14px; font-size: 40px; line-height: 1.15; font-weight: 700; letter-spacing: -0.8px; color: var(--ink); }
+.x-sub { word-break: keep-all; margin: 0; font-size: 18px; line-height: 1.6; color: var(--h-text2); }
+.x-pic > img.x-shot { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+
+/* 진한 띠 (미드나잇 판 색 #2b344e) — 흰 바탕 사이에서 대비 */
+.x-feat.dark { background: #2B344E; padding: 112px 0; margin-bottom: 88px; }
+.x-feat.dark .x-h2 { color: #fff; }
+.x-feat.dark .x-sub { color: #C9D3E8; }
+.x-feat.dark .x-shot { box-shadow: 0 24px 60px rgba(0,0,0,.35), 0 0 0 1px rgba(255,255,255,.14); }
+
+/* 테마 셋: 세 장을 겹쳐 부채꼴로 */
+.x-fan { position: relative; aspect-ratio: 16 / 10; }
+.x-fan .x-shot { position: absolute; width: 74%; height: auto; }
+.x-fan0 { left: 0; top: 0; }
+.x-fan1 { left: 13%; top: 16.7%; }
+.x-fan2 { left: 26%; top: 33.4%; }
+
+/* 시작메뉴 · Tint Control: 두 장 위아래로 비껴 */
+.x-pair { position: relative; aspect-ratio: 16 / 12; }
+.x-pair .x-shot { position: absolute; width: 78%; height: auto; }
+.x-pair .x-shot:first-child { left: 0; top: 0; }
+.x-pair .x-shot:last-child { right: 0; bottom: 0; }
+
+/* 스퀴클: 일반 둥근 모서리와 나란히 */
+.x-sq-row { display: flex; gap: 40px; justify-content: center; }
+.x-sq { margin: 0; text-align: center; flex: 0 1 220px; min-width: 0; }
+.x-sq svg { width: 100%; height: auto; aspect-ratio: 1; display: block; overflow: visible; }
+.x-sq figcaption { margin-top: 14px; font-size: 15px; font-weight: 650; color: var(--h-text2); }
+
+/* ④ 새 소식: 카드 셋 (그림 16:10 + 날짜 · 빌드 + 제목 + 글) */
+#home.ex .x-news { padding-top: 64px; }
+.x-news-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 24px; }
+.x-card { margin: 0; }
+.x-card-pic { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 14px;
+  box-shadow: 0 12px 32px rgba(36,61,110,.12), 0 0 0 1px rgba(143,170,216,.28); background: #F4F6FA; }
+.x-card-meta { margin-top: 16px; font-family: "Space Grotesk", "IBM Plex Sans KR", sans-serif; font-size: 14px; font-weight: 500; color: var(--accent); }
+.x-card-h { margin: 6px 0 6px; font-size: 20px; line-height: 1.3; font-weight: 700; color: var(--ink); word-break: keep-all; }
+.x-card-p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--h-text2); word-break: keep-all; }
+
+/* 써 보기 칸은 기능 섹션 · 새 소식 다음 */
+#home.ex .v-try { padding-top: 88px; }
+
+@media (max-width: 900px) {
+  /* 좁은 화면도 큰 그림이 첫 화면 아래로 걸치게: 그림 위 칸을 화면 높이에 맞춤 */
+  #home.ex .v-hero { padding-top: calc(64px + 16vh); }
+  #home.ex .v-actions { margin-bottom: max(0px, calc(100svh - 64px - 16vh - 420px)); }
+  #home.ex .x-feats { padding-top: 72px; }
+  .x-lead { font-size: 17px; }
+  .x-feat { padding: 72px 0; }
+  .x-feat-in { grid-template-columns: 1fr; gap: 32px; }
+  .x-feat.flip .x-feat-in { grid-template-columns: 1fr; }
+  .x-feat.flip .x-txt { order: 0; }
+  .x-h2 { font-size: 30px; }
+  .x-sub { font-size: 16px; }
+  .x-feat.dark { padding: 72px 0; margin-bottom: 56px; }
+  .x-sq-row { gap: 20px; }
+  .x-sq { flex-basis: 160px; }
+}
+/* 새 소식은 680 px까지 세 칸 (두 칸이면 셋째만 반 줄에 남음), 그보다 좁으면 한 칸 */
+@media (max-width: 680px) { .x-news-row { grid-template-columns: 1fr; } }

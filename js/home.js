@@ -12,7 +12,8 @@
   var DOCS = [
     { key: "portfolio", ko: "포트폴리오", en: "Portfolio", subKo: "19쪽 · TintOS 디자인 · 구조 · 역할", subEn: "19 pages · design, structure and roles", date: "2026.11.30",
       pages: Array.from({ length: 19 }, function (_, i) { return "img/doc/portfolio/p" + (i < 9 ? "0" : "") + (i + 1) + ".webp"; }) },
-    { key: "tpe", ko: "TPE 문서", en: "TPE document", subKo: "준비 중", subEn: "Coming soon", date: null, pages: null },
+    { key: "tpe", ko: "TPE 문서", en: "TPE document", subKo: "10쪽 · TMS 모션 · TPE 예측 · 측정", subEn: "10 pages · TMS motion, TPE prediction and measurements", date: "2026.12.01",
+      pages: Array.from({ length: 10 }, function (_, i) { return "img/doc/tpe/p" + (i < 9 ? "0" : "") + (i + 1) + ".webp"; }) },
   ];
   // 화면 탭: 위 줄 바탕화면 셋, 아래 줄 파일 관리자 셋 (클라우드 · 샌드 · 미드나잇 순)
   var SHOTS = [
@@ -125,7 +126,8 @@
     Lang.apply(home);
     b.querySelectorAll(".sq").forEach(function (e) { if (window.Squircle) window.Squircle.draw(e); });
   }
-  function go(n) {
+  // 쪽 넘기기 (이름이 아래 스크롤 함수 go와 같아 덮여서 ‹ › 가 쪽을 넘기지 못했음 — 2026-11-30 이름을 바꿈)
+  function turn(n) {
     var total = view.kind === "doc" ? DOCS.filter(function (x) { return x.key === view.key; })[0].pages.length : SHOTS.length;
     n = Math.max(1, Math.min(total, n | 0 || 1));
     if (n !== view.page) { view.page = n; paint(); }
@@ -262,14 +264,14 @@
       if ((r = e.target.closest(".h-row[data-href]"))) { var a = document.createElement("a"); a.href = r.dataset.href; a.download = ""; document.body.appendChild(a); a.click(); a.remove(); return; }
       if ((r = e.target.closest(".h-thumb"))) { view = { kind: "shots", page: +r.dataset.shot }; paint(); return; }
       if (e.target.closest(".h-back")) { view = null; paint(); return; }
-      if (e.target.closest(".h-prev")) { go(view.page - 1); return; }
-      if (e.target.closest(".h-next")) { go(view.page + 1); return; }
+      if (e.target.closest(".h-prev")) { turn(view.page - 1); return; }
+      if (e.target.closest(".h-next")) { turn(view.page + 1); return; }
     });
-    home.querySelector(".h-body").addEventListener("change", function (e) { if (e.target.matches(".h-page")) go(+e.target.value); });
+    home.querySelector(".h-body").addEventListener("change", function (e) { if (e.target.matches(".h-page")) turn(+e.target.value); });
     home.addEventListener("keydown", function (e) {
       if (!view || e.target.matches("input")) return;
-      if (e.key === "ArrowLeft") { go(view.page - 1); e.preventDefault(); }
-      if (e.key === "ArrowRight") { go(view.page + 1); e.preventDefault(); }
+      if (e.key === "ArrowLeft") { turn(view.page - 1); e.preventDefault(); }
+      if (e.key === "ArrowRight") { turn(view.page + 1); e.preventDefault(); }
     });
     Lang.on(function () { paint(); });
     addEventListener("popstate", function () { if (location.hash !== "#try") backHome(); });

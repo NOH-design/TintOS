@@ -24,7 +24,7 @@
     ["img/window-sand.webp", "샌드 · 파일 관리자", "Sand · Files"], ["img/window-midnight.webp", "미드나잇 · 파일 관리자", "Midnight · Files"],
   ];
   var DOWNLOADS = [
-    { ko: "TintOS 1.3 Alpha", en: "TintOS 1.3 Alpha", subKo: "ISO · 빌드 283 · 2.9 GB · 준비 중", subEn: "ISO · build 283 · 2.9 GB · coming soon", icon: "download-grey", date: null, href: null },
+    { ko: "TintOS 1.3 Alpha", en: "TintOS 1.3 Alpha", subKo: "ISO · 준비 중", subEn: "ISO · coming soon", icon: "download-grey", date: null, href: null },
     { ko: "포트폴리오 PDF", en: "Portfolio PDF", subKo: "19쪽 · 15.7 MB", subEn: "19 pages · 15.7 MB", icon: "file-grey", date: "2026.11.30", href: "pdf/tintos-portfolio.pdf" },
   ];
   // 정보 (2026-11-30 NOH): 1. 의견 보내기 2. 마지막 업데이트 3. 저작권 4. 출처 5. 개인정보 — v2에서는 맨 아래 줄에 칸으로.
@@ -34,7 +34,7 @@
       { ko: "GitHub Issues에 남겨 주세요", en: "Leave it in GitHub Issues", href: GH + "/issues" },
       { ko: "저장소 · NOH-design/TintOS", en: "Repository · NOH-design/TintOS", href: GH } ] },
     { ko: "마지막 업데이트", en: "Last updated", lines: [
-      { ko: "2026.11.30", en: "2026.11.30" } ] },
+      { ko: "2026.12.03", en: "2026.12.03" } ] },
     { ko: "저작권", en: "Copyright", lines: [
       { ko: "© 2026 NOH", en: "© 2026 NOH" },
       { ko: "TintOS의 화면과 디자인은 NOH에게 권리가 있습니다", en: "The TintOS screens and design belong to NOH" } ] },
@@ -201,6 +201,9 @@
     if (window.Gate) Gate.close();
     // 숨어 있던 동안(데스크톱에서) 언어가 바뀌었거나 창 크기가 바뀌었을 수 있음: 다시 그림
     paintLang(); fitBar(); spy();
+    // 포커스가 숨은 데스크톱(예: 메모 입력 칸)에 남지 않게 소개 페이지로
+    var a = document.activeElement;
+    if (a && a !== document.body && !home.contains(a)) { var t = home.querySelector(".v-hero [data-try]"); if (t) t.focus({ preventScroll: true }); else a.blur(); }
   }
 
   // ── 섹션으로 움직이기: TintOS 모션 값 (내려갈 때 열기 곡선, 올라갈 때 기본 곡선, 340 ms) ──
@@ -221,7 +224,16 @@
   var bar, anim = 0;
   function barH() { return bar ? bar.offsetHeight : 0; }
   // 메뉴 줄이 #home의 스크롤 막대를 덮지 않게 오른쪽을 막대 폭만큼 비움
-  function fitBar() { if (bar && !home.classList.contains("gone")) bar.style.right = (home.offsetWidth - home.clientWidth) + "px"; }
+  function fitBar() {
+    if (!bar || home.classList.contains("gone")) return;
+    bar.style.right = (home.offsetWidth - home.clientWidth) + "px";
+    menuMore();
+  }
+  // 메뉴가 줄에 다 안 들어가면(휴대폰 영어 등) 오른쪽 끝을 흐리게 해서 옆으로 더 있다는 것을 보여 줌
+  function menuMore() {
+    var m = bar.querySelector(".h-menu");
+    m.classList.toggle("more", m.scrollLeft + m.clientWidth < m.scrollWidth - 2);
+  }
   // 섹션의 자리 (#home 맨 위에서부터) — offsetTop은 .v-page 기준이라 쓰지 않음
   function topOf(el) { return el.getBoundingClientRect().top - home.getBoundingClientRect().top + home.scrollTop; }
   function stopAnim() { if (anim) { cancelAnimationFrame(anim); anim = 0; } }
@@ -326,7 +338,8 @@
       if (e.shiftKey && document.activeElement === first) { last.focus(); e.preventDefault(); }
       else if (!e.shiftKey && document.activeElement === last) { first.focus(); e.preventDefault(); }
     });
-    Lang.on(function () { paintLang(); paintView(); });
+    bar.querySelector(".h-menu").addEventListener("scroll", menuMore, { passive: true });
+    Lang.on(function () { paintLang(); paintView(); menuMore(); });
     addEventListener("popstate", function () {
       if (location.hash !== "#try") backHome();
       else if (!home.classList.contains("gone") && document.getElementById("gate") && document.getElementById("gate").hidden) openGate();   // 앞으로 가기

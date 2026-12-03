@@ -1,0 +1,96 @@
+<!doctype html>
+<!-- v1 (2026-11-30 ~ 12-02의 첫 화면). 2026-12-03 NOH "이제 적용해": 첫 화면은 예시 판(v2-ex)으로 바뀜 -->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TintOS</title>
+<!-- 검색 · 공유용 (2026-11-30) -->
+<meta name="naver-site-verification" content="a3a8ec527563be834368f61db79baeeed055fcdc" />
+<meta name="description" content="TintOS는 Arch Linux용 데스크톱입니다. 바탕화면과 기본 앱 11개를 웹에서 그대로 써 보고, 포트폴리오 문서를 볼 수 있습니다.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TintOS">
+<meta property="og:title" content="TintOS">
+<meta property="og:description" content="Arch Linux용 데스크톱. 바탕화면과 기본 앱 11개를 웹에서 써 볼 수 있습니다.">
+<meta property="og:url" content="https://tintos.kr/v1.html">
+<meta property="og:image" content="https://tintos.kr/img/desk-cloud.webp">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@300..700&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<!-- 단위: 공통 · 상단바 · 바탕화면 아이콘 · 위젯. 단위 하나만 보려면 units/ 안의 페이지 -->
+<!-- 고른 테마(설정 › 배경 및 테마)를 그리기 전에 먼저: 깜빡임 막기 -->
+<script>try{var t=localStorage.getItem("tintos-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/topbar.css">
+<link rel="stylesheet" href="css/icons.css">
+<link rel="stylesheet" href="css/widgets.css">
+<link rel="stylesheet" href="css/control.css">
+<link rel="stylesheet" href="css/window.css">
+<link rel="stylesheet" href="css/launcher.css">
+<!-- 자체 앱 11개 (웹 시연판) -->
+<link rel="stylesheet" href="css/app-calculator.css">
+<link rel="stylesheet" href="css/app-notes.css">
+<link rel="stylesheet" href="css/app-terminal.css">
+<link rel="stylesheet" href="css/app-settings.css">
+<link rel="stylesheet" href="css/app-files.css">
+<link rel="stylesheet" href="css/app-viewer.css">
+<link rel="stylesheet" href="css/theme-midnight.css">
+<link rel="stylesheet" href="css/app-gallery.css">
+<link rel="stylesheet" href="css/app-tasks.css">
+<link rel="stylesheet" href="css/app-devices.css">
+<link rel="stylesheet" href="css/app-bench.css">
+<link rel="stylesheet" href="css/app-shot.css">
+<link rel="stylesheet" href="css/gate.css">
+<link rel="stylesheet" href="css/home.css">
+</head>
+<body>
+<!-- 자바스크립트 없이도 읽히는 요약 (검색 사이트와 스크립트를 끈 브라우저용) -->
+<noscript>
+  <main style="max-width:720px;margin:48px auto;padding:0 16px;font-family:sans-serif;line-height:1.6;color:#27354d">
+    <h1>TintOS</h1>
+    <p>TintOS는 Arch Linux용 데스크톱입니다. 컴포지터, 셸, 기본 앱을 직접 만들고 하나의 디자인으로 맞췄습니다.</p>
+    <p>TintOS is a desktop for Arch Linux: its own compositor, shell and built-in apps, all in one design.</p>
+    <ul>
+      <li><a href="pdf/tintos-portfolio.pdf">포트폴리오 PDF (19쪽)</a></li>
+      <li><a href="https://github.com/NOH-design/TintOS">GitHub · NOH-design/TintOS</a></li>
+    </ul>
+    <p>이 페이지의 바탕화면 체험은 자바스크립트를 켜야 보입니다.</p>
+  </main>
+</noscript>
+<div id="wall"></div>
+<div id="build" data-ko="TintOS 1.3 Alpha · 빌드 284" data-en="TintOS 1.3 Alpha · Build 284"></div>
+
+<script src="js/lang.js"></script>
+<script src="js/quick.js"></script>
+<script src="js/topbar.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/widgets.js"></script>
+<script src="js/control.js"></script>
+<script src="js/launcher.js"></script>
+<script src="js/window.js"></script>
+<script src="js/app-design.js"></script>
+<script src="js/app-squircle.js"></script>
+<script src="js/app-color.js"></script>
+<script src="js/app-theme.js"></script>
+<script src="js/app-calculator.js"></script>
+<script src="js/app-notes.js"></script>
+<script src="js/app-terminal.js"></script>
+<script src="js/app-settings.js"></script>
+<script src="js/app-files.js"></script>
+<script src="js/app-viewer.js"></script>
+<script src="js/app-gallery.js"></script>
+<script src="js/app-tasks.js"></script>
+<script src="js/app-devices.js"></script>
+<script src="js/app-bench.js"></script>
+<script src="js/app-shot.js"></script>
+<script src="js/gate.js"></script>
+<script src="js/home.js"></script>
+<!-- 스퀴클은 단위들이 칸을 넣은 뒤에 그림: 마지막에 -->
+<script src="js/squircle.js"></script>
+<script>document.addEventListener("DOMContentLoaded", function () { Lang.apply(document.getElementById("build")); });</script>
+</body>
+</html>

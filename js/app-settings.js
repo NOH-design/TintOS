@@ -603,9 +603,9 @@
     var en = (S.helpLang || Lang.get()) === "en";
     var h = '<div class="st-page">' +
       sq("st-box p20", 16, "", '<div class="st-bc" style="gap:8px"><div class="st-brand"><b>Tint</b><span>OS</span></div><div class="st-t12"' +
-        t("1.3 Alpha · 빌드 284 · 디자인 1.1.26.3", "1.3 Alpha · Build 284 · Design 1.1.26.3") + "></div></div>") +
+        t("1.3 Alpha · 빌드 323 · 디자인 1.1.26.3", "1.3 Alpha · Build 323 · Design 1.1.26.3") + "></div></div>") +
       '<div class="st-sub"' + t("시스템 정보", "System information") + "></div>" +
-      [["빌드", "Build", "284 · c1f9e27 · 2026-11-28 18:05"], ["운영체제", "Operating system", "Arch Linux"], ["커널", "Kernel", "linux 6.17.9-arch1-1"],
+      [["빌드", "Build", "323 · 34bbfd4 · 2026-12-03 20:58"], ["운영체제", "Operating system", "Arch Linux"], ["커널", "Kernel", "linux 6.17.9-arch1-1"],
        ["아키텍처", "Architecture", "x86_64"], ["호스트", "Host", "tintos-pc"]].map(function (r) {
         return sq("st-cell h43", 10, "", '<span class="k"' + t(r[0], r[1]) + '></span><span class="v">' + esc(r[2]) + "</span>");
       }).join("") +

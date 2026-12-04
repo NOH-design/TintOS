@@ -14,6 +14,9 @@
   var DOCS = [
     // 가이드라인 (2026-12-04, docs/TINTOS_GUIDELINE.md b210531 → guideline.html 읽기 쪽): 쪽 그림이 아닌 글 쪽이라 링크로 엶
     { key: "guideline", ko: "TintOS 가이드라인", en: "TintOS guideline", subKo: "디자인 언어 · 컴포넌트 · 화면 동작 · 글쓰기 · 접근성 · 시스템 규칙", subEn: "Design language, components, screens, writing, accessibility and system rules (Korean)", date: "2026.12.04", href: "guideline.html" },
+    // 가이드라인 문서 (docs/design/TintOS-가이드라인.pdf, ff09d9e): 같은 글을 A4 95쪽으로 엮은 것, 쪽 그림으로 넘겨 봄
+    { key: "guideline-book", ko: "가이드라인 문서", en: "Guideline document", subKo: "95쪽 · A4 · 0 ~ 11장 전부", subEn: "95 pages · A4 · all chapters (Korean)", date: "2026.12.04",
+      pages: Array.from({ length: 95 }, function (_, i) { return "img/doc/guideline/p" + (i < 9 ? "0" : "") + (i + 1) + ".webp"; }) },
     { key: "portfolio", ko: "포트폴리오", en: "Portfolio", subKo: "19쪽 · TintOS 디자인 · 구조 · 역할", subEn: "19 pages · design, structure and roles", date: "2026.11.30",
       pages: Array.from({ length: 19 }, function (_, i) { return "img/doc/portfolio/p" + (i < 9 ? "0" : "") + (i + 1) + ".webp"; }) },
     { key: "tpe", ko: "TPE 문서", en: "TPE document", subKo: "10쪽 · TMS 모션 · TPE 예측 · 측정", subEn: "10 pages · TMS motion, TPE prediction and measurements", date: "2026.12.01",

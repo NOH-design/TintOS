@@ -24,7 +24,11 @@
     ["img/window-sand.webp", "샌드 · 파일 관리자", "Sand · Files"], ["img/window-midnight.webp", "미드나잇 · 파일 관리자", "Midnight · Files"],
   ];
   var DOWNLOADS = [
-    { ko: "TintOS 1.3 Alpha", en: "TintOS 1.3 Alpha", subKo: "ISO · 준비 중", subEn: "ISO · coming soon", icon: "download-grey", date: null, href: null },
+    // 빌드 323 (2026-12-04 NOH "이제 이걸 올려 웹페이지에"): GitHub 릴리스 b323 (알파 — 설치 시험 · 실기기 확인 전)
+    { ko: "TintOS 1.3 Alpha 1 · ISO", en: "TintOS 1.3 Alpha 1 · ISO", subKo: "빌드 323 · 1.81 GiB · 알파 · 새로 설치", subEn: "Build 323 · 1.81 GiB · alpha · fresh install", icon: "download-grey", date: "2026.12.03",
+      href: "https://github.com/NOH-design/TintOS/releases/download/b323/tintos-1.3-alpha1-b323-x86_64.iso" },
+    { ko: "USB 업데이트 · 빌드 323", en: "USB update · build 323", subKo: "이미 설치한 기기용 · .tintos와 tint-update · 확인값", subEn: "For installed machines · .tintos, tint-update and checksums", icon: "download-grey", date: "2026.12.03",
+      href: "https://github.com/NOH-design/TintOS/releases/tag/b323", ext: true },
     { ko: "포트폴리오 PDF", en: "Portfolio PDF", subKo: "19쪽 · 15.7 MB", subEn: "19 pages · 15.7 MB", icon: "file-grey", date: "2026.11.30", href: "pdf/tintos-portfolio.pdf" },
   ];
   // 정보 (2026-11-30 NOH): 1. 의견 보내기 2. 마지막 업데이트 3. 저작권 4. 출처 5. 개인정보 — v2에서는 맨 아래 줄에 칸으로.
@@ -113,7 +117,7 @@
       // 다운로드
       '<section class="v-sec" id="downloads"><div class="v-in">' + head("downloads", "다운로드", "Downloads") +
         '<div class="h-list v-list">' + soonFirst(DOWNLOADS, function (d) { return !d.href; }).map(function (d) {
-          return d.href ? row(d.icon, d.ko, d.en, d.subKo, d.subEn, 'href="' + d.href + '" download', false, d.date, "a")
+          return d.href ? row(d.icon, d.ko, d.en, d.subKo, d.subEn, 'href="' + d.href + '"' + (d.ext ? ' target="_blank" rel="noopener"' : ' download'), false, d.date, "a")
             : row(d.icon, d.ko, d.en, d.subKo, d.subEn, "", true, d.date);
         }).join("") + "</div></div></section></main>" +
       // ⑤ 맨 아래: 정보 다섯 묶음을 칸으로 (제목 '정보'는 메뉴 글과 같고, 읽기 프로그램용으로만)

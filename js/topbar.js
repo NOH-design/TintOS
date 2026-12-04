@@ -18,7 +18,7 @@
       '<div class="bar-icon sq stack" data-app="squircle" data-r="12" data-fill="transparent" data-ko-title="스퀴클" data-en-title="Squircle">' + SVG +
         '<path/><path/><path/><path/></svg></div>' +
       // 색상: 팔레트 — 올리면 점 셋이 R · G · B
-      '<div class="bar-icon sq palette" data-app="color" data-r="12" data-fill="transparent" data-ko-title="색상" data-en-title="Colors">' + SVG +
+      '<div class="bar-icon sq palette" data-app="color" data-r="12" data-fill="transparent" data-ko-title="색상" data-en-title="Colours">' + SVG +
         '<path d="M12 3a9 9 0 0 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.7 1.8-1.7H17a4 4 0 0 0 4-4c0-4.5-4-8.2-9-8.2z"/>' +
         '<circle class="dot r" cx="7.6" cy="11.4" r=".9"/><circle class="dot g" cx="9.8" cy="7.4" r=".9"/><circle class="dot b" cx="14.4" cy="7.4" r=".9"/></svg></div>' +
       // 테마: 원을 셋으로 — 올리면 클라우드 · 샌드 · 미드나잇 (설정 › 테마의 견본 색)

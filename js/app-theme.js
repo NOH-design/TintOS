@@ -33,10 +33,10 @@
     ko: "테마", en: "Themes",
     icon: '<svg viewBox="0 0 24 24" fill="none" stroke="#3c56dd" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12V3.75A8.25 8.25 0 0 1 19.145 16.125Z" fill="#e9eef9"/><path d="M12 12L19.145 16.125A8.25 8.25 0 0 1 4.855 16.125Z" fill="#ece1d0"/><path d="M12 12L4.855 16.125A8.25 8.25 0 0 1 12 3.75Z" fill="#323b5b"/></svg>',
     render: function () {
-      return Win.tabs([["color", "색", "Colors"], ["radius", "모서리", "Corners"], ["type", "글자", "Type"], ["motion", "모션", "Motion"]]) +
+      return Win.tabs([["color", "색", "Colours"], ["radius", "모서리", "Corners"], ["type", "글자", "Type"], ["motion", "모션", "Motion"]]) +
         '<div class="wz win-panel" data-tab="color"><table class="wt">' + head([["견본", "Swatch"], ["이름", "Name"], ["값", "Value"]]) + "<tbody>" +
           group("클라우드 기준", "Cloud as the base", 3) + BASE.map(colorRow).join("") +
-          group("밤 테마 의미색", "Colors with a meaning, night theme", 3) + NIGHT.map(colorRow).join("") + "</tbody></table>" +
+          group("밤 테마 의미색", "Colours with a meaning, night theme", 3) + NIGHT.map(colorRow).join("") + "</tbody></table>" +
           note([["본문 · 주요 버튼 대비 4.5 이상 (AA)", "Body text and main buttons: contrast 4.5 or more (AA)"]]) + "</div>" +
         '<div class="wz win-panel" data-tab="radius"><table class="wt">' + head([["모양", "Shape"], ["픽셀", "Pixels"], ["쓰임", "Used for"]]) + "<tbody>" +
           R.map(radiusRow).join("") + "</tbody></table>" +

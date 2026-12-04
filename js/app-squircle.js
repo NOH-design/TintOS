@@ -4,7 +4,7 @@
     [6, "경로 조각", "Path segments"],
     [8, "작은 버튼, 창 버튼", "Small buttons, window buttons"],
     [10, "메뉴 줄, 입력칸, 드롭다운", "Menu rows, text fields, dropdowns"],
-    [12, "단추, 검색칸, 계산기 키", "Buttons, search box, calculator keys"],
+    [12, "버튼, 검색칸, 계산기 키", "Buttons, search box, calculator keys"],
     [14, "메뉴 판, 드라이브 카드", "Menus, drive cards"],
     [16, "창, 설정 상자, 카드", "Windows, settings boxes, cards"],
     [22, "런처, 전원 카드", "Launcher, power card"],
@@ -36,7 +36,7 @@
              "The straight edge turns into an arc all at once, so you can see where they meet"]) +
           cell('<svg width="232" height="162" viewBox="-16 -11 232 162"><path d="' + sq(200, 140, 48) + '" fill="#eef3fc" stroke="#3c56dd" stroke-width="1.5"/></svg>',
             ["스퀴클 · R 48", "Squircle · R 48"],
-            ["직선이 끝나기 조금 전부터 천천히 휘기 시작함. 같은 R이어도 이어지는 곳이 보이지 않음. TintOS는 창 틀부터 단추까지 이 모양 (알약 · 원은 제외)",
+            ["직선이 끝나기 조금 전부터 천천히 휘기 시작함. 같은 R이어도 이어지는 곳이 보이지 않음. TintOS는 창 틀부터 버튼까지 이 모양 (알약 · 원은 제외)",
              "The curve starts a little before the edge ends and bends slowly, so there is no visible seam. TintOS uses it from window frames to buttons (pills and circles aside)"]) +
           cell('<svg width="232" height="162" viewBox="118 -4 88 62"><rect width="200" height="140" rx="48" fill="none" stroke="#e0607e" stroke-width="1.1"/><path d="' + sq(200, 140, 48) + '" fill="none" stroke="#3c56dd" stroke-width=".7"/></svg>',
             ["겹친 모서리", "Both corners overlaid"],

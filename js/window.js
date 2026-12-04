@@ -84,8 +84,8 @@
       el.innerHTML = '<div class="win-clip"><div class="win-title">' +
         '<div class="win-icon sq" data-r="10" data-fill="rgba(60,86,221,.12)">' + a.icon + "</div>" +
         '<div class="win-name"></div><div class="win-btns">' +
-          '<div class="win-btn sq min" data-r="10" data-fill="rgba(255,255,255,.66)" data-stroke="rgba(255,255,255,.48)" data-ko-title="최소화" data-en-title="Minimize"><img src="' + icon("min-grey") + '" alt=""></div>' +
-          '<div class="win-btn sq max" data-r="10" data-fill="rgba(255,255,255,.66)" data-stroke="rgba(255,255,255,.48)" data-ko-title="최대화" data-en-title="Maximize"><img src="' + icon("max-grey") + '" alt=""></div>' +
+          '<div class="win-btn sq min" data-r="10" data-fill="rgba(255,255,255,.66)" data-stroke="rgba(255,255,255,.48)" data-ko-title="최소화" data-en-title="Minimise"><img src="' + icon("min-grey") + '" alt=""></div>' +
+          '<div class="win-btn sq max" data-r="10" data-fill="rgba(255,255,255,.66)" data-stroke="rgba(255,255,255,.48)" data-ko-title="최대화" data-en-title="Maximise"><img src="' + icon("max-grey") + '" alt=""></div>' +
           '<div class="win-btn sq close" data-r="10" data-fill="rgba(255,255,255,.66)" data-stroke="rgba(255,255,255,.48)" data-ko-title="닫기" data-en-title="Close"><img src="' + icon("x-grey") + '" alt=""></div>' +
         '</div></div><div class="win-body"></div></div>';
       document.body.appendChild(el);

@@ -30,7 +30,7 @@
   ];
   var DOWNLOADS = [
     // 빌드 323 (2026-12-04 NOH "이제 이걸 올려 웹페이지에"): GitHub 릴리스 b323 (알파 — 설치 시험 · 실기기 확인 전)
-    { ko: "TintOS 1.3 Alpha 1 · ISO", en: "TintOS 1.3 Alpha 1 · ISO", subKo: "빌드 323 · 1.81 GiB · 알파 · 새로 설치", subEn: "Build 323 · 1.81 GiB · alpha · fresh install", icon: "download-grey", date: "2026.12.03",
+    { ko: "TintOS 1.3 Alpha · ISO", en: "TintOS 1.3 Alpha · ISO", subKo: "빌드 323 · 1.81 GiB · 알파 · 새로 설치", subEn: "Build 323 · 1.81 GiB · alpha · fresh install", icon: "download-grey", date: "2026.12.03",
       href: "https://github.com/NOH-design/TintOS/releases/download/b323/tintos-1.3-alpha1-b323-x86_64.iso" },
     { ko: "USB 업데이트 · 빌드 323", en: "USB update · build 323", subKo: "이미 설치한 기기용 · .tintos와 tint-update · 확인값", subEn: "For installed machines · .tintos, tint-update and checksums", icon: "download-grey", date: "2026.12.03",
       href: "https://github.com/NOH-design/TintOS/releases/tag/b323", ext: true },
@@ -92,7 +92,7 @@
       '<a class="h-gh" href="' + GH + '" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">' + GH_SVG + '</a>' +
       '<button type="button" class="h-cta sq" data-r="12" data-fill="#3C56DD" data-try="1"><span data-ko="웹에서 써 보기" data-en="Try it in your browser"></span></button>' +
     "</div></header>" +
-    // ② 첫 화면: 이름 + 단추 둘 (무엇인지 한 문장 · 큰 화면 그림은 NOH가 정함 — 넣지 않음)
+    // ② 첫 화면: 이름 + 버튼 둘 (무엇인지 한 문장 · 큰 화면 그림은 NOH가 정함 — 넣지 않음)
     '<section class="v-hero" id="top">' +
       '<h1 class="g-brand v-name"><span class="t">Tint</span><span class="o">OS</span></h1>' +
       '<div class="v-actions">' +
@@ -106,7 +106,7 @@
       '<section class="v-sec v-try" id="web"><div class="v-in">' +
         '<div class="v-try-card sq" data-r="28" data-fill="#F4F7FD" data-stroke="#DCE4F2">' +
           '<div class="v-try-txt"><h2 class="v-h2" data-ko="웹에서 써 보기" data-en="Try it in your browser"></h2>' +
-          '<p class="v-sub" data-ko="바탕화면 · 시작메뉴 · 앱 11개" data-en="Desktop · Start menu · 11 apps"></p></div>' +
+          '<p class="v-sub" data-ko="바탕화면 · 앱 메뉴 · 앱 11개" data-en="Desktop · App menu · 11 apps"></p></div>' +
           '<button type="button" class="v-btn v-btn-fill sq" data-r="14" data-fill="#3C56DD" data-try="1"><span data-ko="시작" data-en="Start"></span></button>' +
         "</div></div></section>" +
       // 화면
@@ -199,7 +199,7 @@
   function openGate() {
     if (!window.Gate) return;
     Gate.open(function () { home.classList.add("gone"); });
-    // 포커스를 언어 고르기로 (뒤에 남은 단추에서 Enter를 다시 누르지 않게)
+    // 포커스를 언어 고르기로 (뒤에 남은 버튼에서 Enter를 다시 누르지 않게)
     var g = document.querySelector('#gate .g-pick button[aria-checked="true"]'); if (g) g.focus();
   }
   function startTry() {
@@ -293,7 +293,7 @@
     home.querySelectorAll(".h-lang button").forEach(function (t) { t.setAttribute("aria-checked", t.dataset.lang === Lang.get()); });
     home.querySelector(".h-lang").dataset.at = Lang.get();
     Lang.apply(home);
-    // 글 폭이 바뀌는 칸(단추 등)은 스퀴클을 다시 그림
+    // 글 폭이 바뀌는 칸(버튼 등)은 스퀴클을 다시 그림
     if (window.Squircle) home.querySelectorAll(".sq").forEach(function (e) { if (e.offsetParent !== null) Squircle.draw(e); });
   }
 

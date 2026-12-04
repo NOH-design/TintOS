@@ -61,6 +61,12 @@
 .x-card-h { margin: 6px 0 6px; font-size: 20px; line-height: 1.3; font-weight: 700; color: var(--ink); word-break: keep-all; }
 .x-card-p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--h-text2); word-break: keep-all; }
 
+/* 사진이 없는 카드: 그림 자리에 빌드 번호 판 (TintOS 판 색, 스퀴클 대신 같은 14 px 모서리) */
+.x-tile { display: grid; place-items: center; background: linear-gradient(135deg, #EEF3FC 0%, #E3EAFA 100%); }
+.x-tile span { font-family: "Space Grotesk", sans-serif; font-size: clamp(44px, 6vw, 72px); font-weight: 600; letter-spacing: -1.5px; color: #3C56DD; }
+.x-card-h a { color: inherit; text-decoration: none; }
+.x-card-h a:hover { color: var(--accent); }
+
 /* 써 보기 칸은 기능 섹션 · 새 소식 다음 */
 #home.ex .v-try { padding-top: 88px; }
 

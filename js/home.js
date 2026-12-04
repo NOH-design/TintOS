@@ -107,7 +107,7 @@
       '<div class="h-cols">' +
         '<div class="h-try sq" data-r="28" data-fill="transparent" data-stroke="#C9D3E4" data-bw="0.5">' +
           '<div class="h-try-in"><div class="h-try-head"><div class="h-try-title" data-ko="웹에서 써 보기" data-en="Try it in your browser"></div>' +
-          '<div class="h-try-sub" data-ko="바탕화면 · 시작메뉴 · 앱 11개" data-en="Desktop · Start menu · 11 apps"></div></div>' +
+          '<div class="h-try-sub" data-ko="바탕화면 · 앱 메뉴 · 앱 11개" data-en="Desktop · App menu · 11 apps"></div></div>' +
           '<button type="button" class="g-start h-start sq" data-r="14" data-fill="#AEB9F5" data-stroke="rgba(60,86,221,.22)"><span data-ko="시작" data-en="Start"></span></button></div></div>' +
         '<div class="h-side">' +
           '<div class="h-lang sq" data-r="12" data-fill="#EEF3FC" data-stroke="#E3E9F4" role="radiogroup" aria-label="Language"><i class="h-knob" aria-hidden="true"></i>' +
@@ -160,7 +160,7 @@
   // ── #1 ↔ #2 넘어가는 움직임 (넓은 화면): 브라우저 기본 스냅 대신 TintOS 모션 값으로 ──
   // 아래로(하얀 판이 올라옴): 열기 곡선 cubic-bezier(0, 0, .2, 1) 340 ms
   // 위로(하얀 판이 내려감): 기본 곡선 cubic-bezier(.2, 0, 0, 1) 340 ms
-  // 휠 · 키 · 터치 · ↓ 단추 한 번에 끝까지 넘어감. 스크롤 막대를 끌다 놓으면 가까운 쪽으로 맞춰 들어감.
+  // 휠 · 키 · 터치 · ↓ 버튼 한 번에 끝까지 넘어감. 스크롤 막대를 끌다 놓으면 가까운 쪽으로 맞춰 들어감.
   // 판 안에서 스크롤되는 곳(문서 · 목록 등)은 그 안이 먼저. "움직임 줄이기"면 움직임 없이 바로.
   var anim = 0, lockUntil = 0, settleT = 0;
   function wide() { return innerWidth > 900; }

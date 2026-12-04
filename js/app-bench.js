@@ -21,7 +21,7 @@
         ["command_to_first_frame: 창 명령 → 첫 표시 프레임 중앙값, SU800 기준선 native-test (2026-11-13).", "command_to_first_frame: window command to first frame on screen, median. SU800 baseline, native-test (2026-11-13)."]] },
     motion_100: { status: "pass", ko: "실제 모션의 시작·종료 기록 검증", en: "Checks real motion start and end records",
       metrics: [["window_motions", 12], ["frame_intervals", 502], ["frame_interval_ms", 5.56], ["dropped_frames", 0], ["random_use_motions", 389], ["on_time_percent", 99.8]],
-      details: [["창 모션 12번(열기 · 닫기 · 최대화) 동안 프레임 간격 502개가 모두 5.56 ms(180 Hz) — SU800 측정 (2026-11-14).", "12 window motions (open, close, maximize): all 502 frame intervals were 5.56 ms (180 Hz). SU800 (2026-11-14)."],
+      details: [["창 모션 12번(열기 · 닫기 · 최대화) 동안 프레임 간격 502개가 모두 5.56 ms(180 Hz) — SU800 측정 (2026-11-14).", "12 window motions (open, close, maximise): all 502 frame intervals were 5.56 ms (180 Hz). SU800 (2026-11-14)."],
         ["random_use_*: 무작위 사용 중 모션 389개, 99.8% 제때 — SU800 스트레스 시험 (2026-11-13).", "random_use_*: 389 motions during random use, 99.8% on time. SU800 stress test (2026-11-13)."]] },
     motion_102: { status: "pass", ko: "앱 실행 결과에 대한 예측 적중률 검증", en: "Checks how often the launch prediction was right",
       metrics: [["prepared_launches", 3], ["prepared_launch_ms", 0.3], ["unprepared_launches", 35], ["unprepared_launch_ms", 23.7], ["top1_accuracy_percent", 13], ["top3_accuracy_percent", 25]],

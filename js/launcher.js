@@ -1,4 +1,4 @@
-// 시작메뉴 (Main.qml의 launcher). 상단바의 TintOS 글자를 누르면 열림.
+// 앱 메뉴 (Main.qml의 launcher). 상단바의 TintOS 글자를 누르면 열림.
 // 왼쪽: 브랜드 · 전원 · 검색 · 즐겨찾기 · 설치된 앱, 오른쪽: 미리보기(또는 전원 옵션).
 // 열 때 판은 왼쪽 18 px에서 들어오고, 상단바의 TintOS 글자가 판 안의 자리로 내려옴.
 (function () {
@@ -46,7 +46,7 @@
   function renderList() {
     var q = query.trim(), apps = shown(), h = "";
     if (!q) {
-      h += '<div class="l-head" data-ko="즐겨찾기" data-en="Favorites"></div><div class="l-favs">' + FAVS.map(function (f) {
+      h += '<div class="l-head" data-ko="즐겨찾기" data-en="Favourites"></div><div class="l-favs">' + FAVS.map(function (f) {
         return '<div class="l-fav sq' + (selected === f.key ? " sel" : "") + '" data-key="' + f.key + '" data-r="12" data-fill="rgba(223,232,250,.6)">' + favIcon(f) +
           '<span class="l-tag sq" data-r="10" data-fill="#f9fbff" data-stroke="#dce3ef"><span data-ko="' + f.ko + '" data-en="' + f.en + '"></span></span></div>';
       }).join("") + "</div>";

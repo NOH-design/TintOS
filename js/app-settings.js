@@ -191,7 +191,7 @@
     screen: { opts: PERM, get: function () { return S.perms.screen; }, set: function (v) { S.perms.screen = v; } },
     cursor: { opts: [[1, "보통", "Normal"], [1.5, "크게", "Large"], [2, "아주 크게", "Extra large"]], get: function () { return S.cursor; }, set: function (v) { S.cursor = v; } },
     zoom: { opts: [[1, "끄기", "Off"], [1.5, "1.5배", "1.5×"], [2, "2배", "2×"], [3, "3배", "3×"], [4, "4배", "4×"]], get: function () { return S.zoom; }, set: function (v) { S.zoom = v; } },
-    colorFilter: { opts: [["none", "끄기", "Off"], ["gray", "흑백", "Grayscale"], ["protan", "적색약 보정", "Red-weak (protan)"], ["deutan", "녹색약 보정", "Green-weak (deutan)"], ["tritan", "청색약 보정", "Blue-weak (tritan)"]], get: function () { return S.colorFilter; }, set: function (v) { S.colorFilter = v; } },
+    colorFilter: { opts: [["none", "끄기", "Off"], ["gray", "흑백", "Greyscale"], ["protan", "적색약 보정", "Red-weak (protan)"], ["deutan", "녹색약 보정", "Green-weak (deutan)"], ["tritan", "청색약 보정", "Blue-weak (tritan)"]], get: function () { return S.colorFilter; }, set: function (v) { S.colorFilter = v; } },
   };
   function select(id, w) {
     var c = SELS[id], v = c.get(), cur = c.opts.filter(function (o) { return o[0] === v; })[0];
@@ -212,7 +212,7 @@
   function pDisplay() {
     var h = "";
     // 배경 및 테마: 테마 카드 셋, 배경(테마 기본 · 단색 · 사진)
-    var modes = [["theme", "테마 기본", "Theme"], ["color", "단색", "Color"], ["image", "사진", "Photo"]];
+    var modes = [["theme", "테마 기본", "Theme"], ["color", "단색", "Colour"], ["image", "사진", "Photo"]];
     var bg = title("배경 및 테마", "Background and theme") +
       '<div class="st-themes">' + THEME_CARDS.map(function (c) {
         return sq("st-tcard" + (theme === c[0] ? " on" : ""), 14, ' data-act="theme:' + c[0] + '"',
@@ -276,7 +276,7 @@
     // 야간 모드
     h += sq("st-box", 16, ' style="height:' + (S.night ? 142 : 84) + 'px;padding:21px"',
       '<div style="display:flex;flex-direction:column;gap:4px">' + title("야간 모드", "Night light") +
-        desc("화면의 푸른빛을 줄여 밤에 눈이 편하도록 색을 따뜻하게 바꿉니다.", "Cuts the blue light and warms the colors so the screen is easier on the eyes at night.") + "</div>" +
+        desc("화면의 푸른빛을 줄여 밤에 눈이 편하도록 색을 따뜻하게 바꿉니다.", "Cuts the blue light and warms the colours so the screen is easier on the eyes at night.") + "</div>" +
       '<div style="position:absolute;right:20px;top:22px">' + sw("night", S.night) + "</div>" +
       (S.night ? '<div style="position:absolute;left:21px;right:21px;top:93px;display:flex;align-items:center;gap:12px">' +
         sq("st-warm", 10, "") + '<span class="st-desc"' + t("따뜻하게", "Warmer") + "></span>" + slider("kelvin") +
@@ -583,7 +583,7 @@
         line("대비 높이기", "Increase contrast", null, sw("contrast", S.contrast)) +
         line("커서 크기", "Cursor size", null, select("cursor", 140)) +
         line("화면 확대", "Zoom", ["Super + = 키로 더, Super + - 키로 덜, Super + Esc 키로 끕니다", "Super + = for more, Super + - for less, Super + Esc to turn off"], select("zoom", 140)) +
-        line("색 보정", "Color filters", ["색을 구별하기 어려울 때 화면 전체의 색을 바꿉니다", "Shifts the colors of the whole screen when they are hard to tell apart"], select("colorFilter", 160)) +
+        line("색 보정", "Colour filters", ["색을 구별하기 어려울 때 화면 전체의 색을 바꿉니다", "Shifts the colours of the whole screen when they are hard to tell apart"], select("colorFilter", 160)) +
         line("화면 읽기", "Screen reader", ["화면의 글자를 소리로 읽어 줍니다 (Orca)", "Reads the text on screen aloud (Orca)"], sw("reader", S.reader)));
   }
 
@@ -609,10 +609,10 @@
        ["아키텍처", "Architecture", "x86_64"], ["호스트", "Host", "tintos-pc"]].map(function (r) {
         return sq("st-cell h43", 10, "", '<span class="k"' + t(r[0], r[1]) + '></span><span class="v">' + esc(r[2]) + "</span>");
       }).join("") +
-      '<div class="st-sub pad"' + t("라이선스", "Licenses") + "></div>" +
+      '<div class="st-sub pad"' + t("라이선스", "Licences") + "></div>" +
       [["프로그램", "Program", "MIT 라이선스 · © 2026 NOH", "MIT License · © 2026 NOH", true], ["디자인·아이콘", "Design and icons", "CC BY 4.0 · © 2026 NOH", "CC BY 4.0 · © 2026 NOH", true],
        ["글꼴", "Fonts", "Space Grotesk, IBM Plex Sans KR · SIL Open Font License 1.1", "Space Grotesk, IBM Plex Sans KR · SIL Open Font License 1.1", true],
-       ["포함된 프로그램", "Included programs", "Linux, Firefox 등 · 각 프로그램의 라이선스", "Linux, Firefox and more · each under its own license", false]].map(function (r) {
+       ["포함된 프로그램", "Included programs", "Linux, Firefox 등 · 각 프로그램의 라이선스", "Linux, Firefox and more · each under its own licence", false]].map(function (r) {
         return sq("st-cell h43 st-lic", 10, "", '<span class="k"' + t(r[0], r[1]) + '></span><span class="v"' + t(r[2], r[3]) + "></span>" +
           btn(r[4] ? "전문 보기" : "폴더 열기", r[4] ? "Read" : "Open folder", { w: 84, h: 31, r: 9, subtle: true }));
       }).join("") + "</div>";

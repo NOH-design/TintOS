@@ -1,0 +1,63 @@
+/* 가이드라인 읽기 쪽 (guideline.html, docs/TINTOS_GUIDELINE.md에서 만듦). 값은 사이트와 같음:
+   글자색 #27354D · 두 번째 #3C4B63 · 강조 #3C56DD · 선 #DCE3EF, 메뉴 줄 64 px 유리 판. */
+:root { --ink: #27354d; --text2: #3c4b63; --accent: #3c56dd; --line: #dce3ef; --soft: #f4f6fa; }
+* { box-sizing: border-box; }
+html { scroll-padding-top: 84px; }
+body { margin: 0; background: #fff; color: var(--ink); font-family: "IBM Plex Sans KR", "Space Grotesk", sans-serif; font-size: 16px; line-height: 1.7;
+  word-break: keep-all; overflow-wrap: anywhere; }
+
+/* 위 줄: TintOS(첫 화면으로) · 가이드라인 · GitHub */
+.g-bar { position: sticky; top: 0; z-index: 10; height: 64px; display: flex; align-items: center; gap: 16px; padding: 0 clamp(16px, 4vw, 40px);
+  background: rgba(255,255,255,.86); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); box-shadow: inset 0 -1px 0 rgba(36,61,110,.08); }
+.g-logo { font-family: "Space Grotesk", sans-serif; font-size: 24px; line-height: 1; text-decoration: none; display: flex; gap: 2px; }
+.g-logo .t { font-weight: 600; letter-spacing: -0.7px; color: var(--ink); }
+.g-logo .o { font-weight: 480; color: #52617a; }
+.g-title { font-size: 15px; font-weight: 650; color: var(--text2); padding-left: 16px; border-left: 1px solid var(--line); }
+.g-gap { flex: 1; }
+.g-md { font-size: 14px; font-weight: 650; color: var(--text2); text-decoration: none; padding: 8px 12px; border-radius: 10px; }
+.g-md:hover { background: rgba(60,86,221,.07); color: var(--ink); }
+
+/* 왼쪽 목차 + 본문 */
+.g-wrap { display: grid; grid-template-columns: 280px minmax(0, 1fr); max-width: 1320px; margin: 0 auto; }
+.g-toc { position: sticky; top: 64px; height: calc(100vh - 64px); border-right: 1px solid var(--line); }
+.g-toc-in { height: 100%; overflow: auto; padding: 28px 16px 40px 24px; scrollbar-width: thin; }
+.g-toc a { display: block; text-decoration: none; color: var(--text2); border-radius: 8px; line-height: 1.4; }
+.g-toc a.l2 { font-size: 14px; font-weight: 700; color: var(--ink); padding: 7px 10px; margin-top: 8px; }
+.g-toc a.l3 { font-size: 13.5px; padding: 5px 10px 5px 22px; }
+.g-toc a:hover { background: var(--soft); }
+.g-toc a.on { background: #eef3fc; color: var(--accent); }
+.g-doc { padding: 40px clamp(20px, 5vw, 72px) 120px; max-width: 980px; min-width: 0; }
+.g-meta { margin: 0 0 8px; font-family: "Space Grotesk", "IBM Plex Sans KR", sans-serif; font-size: 14px; font-weight: 500; color: var(--accent); }
+
+/* 글 */
+.g-doc h1 { margin: 0 0 14px; font-size: 40px; line-height: 1.2; letter-spacing: -0.8px; }
+.g-doc h2 { margin: 64px 0 16px; padding-top: 28px; border-top: 1px solid var(--line); font-size: 30px; line-height: 1.25; letter-spacing: -0.5px; }
+.g-doc h3 { margin: 40px 0 12px; font-size: 21px; line-height: 1.35; }
+.g-doc h4 { margin: 28px 0 10px; font-size: 17px; line-height: 1.4; color: var(--text2); }
+.g-doc p { margin: 0 0 14px; }
+.g-doc ul, .g-doc ol { margin: 0 0 16px; padding-left: 22px; }
+.g-doc li { margin: 3px 0; }
+.g-doc li > ul, .g-doc li > ol { margin: 4px 0 6px; }
+.g-doc strong { font-weight: 700; color: var(--ink); }
+.g-doc a { color: var(--accent); text-decoration: none; }
+.g-doc a:hover { text-decoration: underline; }
+.g-doc code { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: .86em; padding: 1px 5px; border-radius: 6px; background: var(--soft); color: #2d3b56; }
+.g-doc blockquote { margin: 0 0 20px; padding: 12px 18px; border-left: 3px solid var(--accent); background: #f6f8fd; border-radius: 0 10px 10px 0; color: var(--text2); }
+.g-doc blockquote p { margin: 0; }
+.g-doc hr { border: 0; height: 0; margin: 8px 0; }
+
+/* 표: 넓으면 옆으로 밀어 봄 */
+.tbl { margin: 0 0 20px; overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; }
+.g-doc table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.55; }
+.g-doc th { white-space: nowrap; position: sticky; top: 0; text-align: left; font-weight: 700; background: var(--soft); color: var(--ink); }
+.g-doc th, .g-doc td { padding: 9px 12px; vertical-align: top; border-bottom: 1px solid #e8edf5; }
+.g-doc tr:last-child td { border-bottom: 0; }
+.g-doc td code { white-space: nowrap; }
+
+@media (max-width: 960px) {
+  .g-wrap { grid-template-columns: 1fr; }
+  .g-toc { display: none; }
+  .g-doc h1 { font-size: 32px; }
+  .g-doc h2 { font-size: 25px; }
+  .g-doc td code { white-space: normal; }
+}

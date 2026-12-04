@@ -12,6 +12,8 @@
   var img = function (p) { return base + p; };
 
   var DOCS = [
+    // 가이드라인 (2026-12-04, docs/TINTOS_GUIDELINE.md b210531 → guideline.html 읽기 쪽): 쪽 그림이 아닌 글 쪽이라 링크로 엶
+    { key: "guideline", ko: "TintOS 가이드라인", en: "TintOS guideline", subKo: "디자인 언어 · 컴포넌트 · 화면 동작 · 글쓰기 · 접근성 · 시스템 규칙", subEn: "Design language, components, screens, writing, accessibility and system rules (Korean)", date: "2026.12.04", href: "guideline.html" },
     { key: "portfolio", ko: "포트폴리오", en: "Portfolio", subKo: "19쪽 · TintOS 디자인 · 구조 · 역할", subEn: "19 pages · design, structure and roles", date: "2026.11.30",
       pages: Array.from({ length: 19 }, function (_, i) { return "img/doc/portfolio/p" + (i < 9 ? "0" : "") + (i + 1) + ".webp"; }) },
     { key: "tpe", ko: "TPE 문서", en: "TPE document", subKo: "10쪽 · TMS 모션 · TPE 예측 · 측정", subEn: "10 pages · TMS motion, TPE prediction and measurements", date: "2026.12.01",
@@ -111,7 +113,8 @@
         }).join("") + "</div></div></section>" +
       // 문서
       '<section class="v-sec" id="docs"><div class="v-in">' + head("docs", "문서", "Documents") +
-        '<div class="h-list v-list">' + soonFirst(DOCS, function (d) { return !d.pages; }).map(function (d) {
+        '<div class="h-list v-list">' + soonFirst(DOCS, function (d) { return !d.pages && !d.href; }).map(function (d) {
+          if (d.href) return row("file-grey", d.ko, d.en, d.subKo, d.subEn, 'href="' + d.href + '"', false, d.date, "a");
           return row("file-grey", d.ko, d.en, d.subKo, d.subEn, 'data-doc="' + d.key + '"' + (d.pages ? ' tabindex="0" role="button"' : ""), !d.pages, d.date);
         }).join("") + "</div></div></section>" +
       // 다운로드

@@ -33,8 +33,8 @@
   var NEWS = [
     { pic: "img/doc/guideline/p01.webp", picPos: "50% 28%", date: "2026.12.04", labelKo: "문서", labelEn: "Document",
       ko: "TintOS 가이드라인", en: "The TintOS guideline",
-      subKo: "디자인 언어부터 시스템 규칙까지 한 문서로. 웹에서 읽거나 95쪽 문서로 넘겨 봅니다.",
-      subEn: "From the design language to the system rules in one document: read it on the web or page through 95 pages (Korean).", href: "guideline.html" },
+      subKo: "디자인 언어부터 시스템 규칙까지 한 문서로. 웹에서 전부 읽거나 18쪽으로 줄인 문서로 넘겨 봅니다.",
+      subEn: "From the design language to the system rules in one document: read it all on the web or page through an 18-page short edition (Korean).", href: "guideline.html" },
     { tile: "168", date: "2026.12.03", build: "319–323",
       ko: "UX 점검 168곳", en: "168 UX fixes",
       subKo: "세 번의 점검으로 찾은 168곳을 기능별 스무 갈래로 나눠 기준으로 삼고 모두 고쳤습니다. 프린터와 인쇄, 화면 읽기(Super+Alt+S), 카메라 끄기 등.",
